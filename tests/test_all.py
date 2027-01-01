@@ -566,7 +566,7 @@ json.dump(n, open(os.path.join(os.path.dirname(HERE), "tests", "files", "first.j
 ORDER = open(os.path.join(os.path.dirname(HERE), "ORDER.md"), encoding="utf8").read() if os.path.exists(os.path.join(os.path.dirname(HERE), "ORDER.md")) else ""
 if ORDER:
     sample = json.loads(re.search(r"## 7\..*?```json\n(.*?)```", ORDER, re.S)[1])
-    ok("same form as the sample in the order", sample["labels"] == n["labels"] and set(sample) == set(n) and set(sample["coming"][0]) == set(n["coming"][0]) and sample["coming"][0]["title"] == n["coming"][3]["title"] and sample["coming"][0]["lines"][0] == n["coming"][3]["lines"][0])
+    ok("same form as the sample in the order", sample["labels"] == n["labels"] and set(sample) == set(n) - {"quiet"} and set(sample["coming"][0]) == set(n["coming"][0]) - {"alert"} and sample["coming"][0]["title"] == n["coming"][3]["title"] and sample["coming"][0]["lines"][0] == n["coming"][3]["lines"][0])
     ok("instruction to Gemini is the one of the order", re.search(r"\*\*Instruction for the headlines\*\*\s+```\n(.*?)```", ORDER, re.S)[1].strip() == gemini.prompt("headlines.txt"))
 
 # ---------- 11. keys ----------
@@ -642,6 +642,27 @@ class OldKey:
         self.asked.append("registrationkey" in data)
         return json.dumps({"status": "REQUEST_NOT_PROCESSED"} if "registrationkey" in data else {"status": "REQUEST_SUCCEEDED", "Results": {"series": [{"seriesID": "X", "data": [{"year": "2026", "period": "M11", "value": "3.7"}]}]}})
 ok("BLS key has run out: read without it", events.series(OldKey(), util.load("sources.json"), ["X"], "old") == {"X": {(2026, 11): 3.7}} and OldKey.asked == [True, False])
+
+# notifications of the app: texts and times stand in the file
+from bot import cards
+SET = util.load("settings.json")
+for t, want in (("2027-01-08T19:00", "2027-01-08T18:30"), ("2027-01-28T00:30", "2027-01-27T21:30"), ("2027-06-09T23:30", "2027-06-09T21:30"), ("2027-02-05T10:00", "2027-02-05T09:30"), ("2027-02-05T07:15", "2027-02-04T21:30")):
+    ok("reminder in the app for " + t, cards.remind_at(ist(t), SET).strftime("%Y-%m-%dT%H:%M") == want, cards.remind_at(ist(t), SET))
+ok("time in spoken words", [cards.spoken(ist("2027-01-08T" + x), "mr") for x in ("19:00", "00:30", "16:00", "10:00")] == ["संध्याकाळी 7 वाजता", "रात्री 12:30 वाजता", "दुपारी 4 वाजता", "सकाळी 10 वाजता"])
+net, b = make(ist("2027-01-08T11:00"))
+put_all(net, [H])
+n = b.run()
+jobs, oil = next(c for c in n["coming"] if c["id"] == "us_jobs-2027-01-08"), n["news"][0]
+ok("reminder text", jobs["alert"]["title"]["mr"] == "आज संध्याकाळी 7 वाजता: अमेरिकेतील नोकऱ्यांचा अहवाल" and "मागच्या वेळी: 6,000 नोकऱ्या कमी." in jobs["alert"]["text"]["mr"] and "निफ्टी थोडा घसरू शकतो." in jobs["alert"]["text"]["mr"], jobs.get("alert"))
+ok("big news rings", oil["level"] == 3 and oil["alert"]["text"]["en"].endswith("Gold may rise a little, Nifty may fall."), oil)
+net, b = make(ist("2027-01-08T11:00"))
+put_all(net, [H], names=("Economic Times",))
+ok("big news from one site is shown, but does not ring", (lambda c: c["level"] == 3 and "alert" not in c)(b.run()["news"][0]))
+net, b = make(ist("2026-12-16T11:00"))
+net.brain = lambda q: {"stories": [dict(s, level=2) for s in reader(q)["stories"]], "expected": []}
+put_all(net, [H])
+ok("smaller news does not ring", "alert" not in b.run()["news"][0])
+ok("the quiet hours stand in the file", b.file()["quiet"] == ["22:00", "07:00"])
 
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile

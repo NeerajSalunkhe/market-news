@@ -16,6 +16,7 @@
       {"days": "free", "from": "00:00", "to": "24:00", "minutes": 180}
     ]
   },
+  "app_quiet": ["22:00", "07:00"],
   "evening_check": "19:00",
   "wait_before_event_minutes": 40,
   "wait_after_event_minutes": 45,

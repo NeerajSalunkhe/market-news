@@ -53,6 +53,37 @@ def share_lines(c, rules):
     return title, lines
 
 
+def spoken(t, way):
+    """19:00 = "संध्याकाळी 7 वाजता" or "7:00 PM"."""
+    h, m = t.hour, t.minute
+    if way == "en":
+        return f"{h % 12 or 12}:{m:02d} {'AM' if h < 12 else 'PM'}"
+    part = "रात्री" if h < 4 or h >= 20 else "सकाळी" if h < 12 else "दुपारी" if h < 17 else "संध्याकाळी"
+    return f"{part} {h % 12 or 12}{f':{m:02d}' if m else ''} वाजता"
+
+
+def joined(lines, cases):
+    """The text of a notification in the app: short lines, then the effect."""
+    out = {}
+    for l in ("en", "mr"):
+        x = [t[l] for t in lines]
+        for k in cases:
+            m = ", ".join(q["text"][l] for q in k["moves"])
+            x.append(f"{k['label'][l]}: {m}." if k["label"] else m + ".")
+        out[l] = "\n".join(x)
+    return out
+
+
+def remind_at(t, settings):
+    """30 minutes before. If that is in the quiet hours of the app: the evening before, half an hour before it gets quiet."""
+    at_, (start, end) = t.astimezone(IST) - timedelta(minutes=settings["remind_before_event_minutes"]), settings["app_quiet"]
+    clock = at_.strftime("%H:%M")
+    if clock >= start or clock < end:
+        day = at_ - timedelta(days=1 if clock < end else 0)
+        at_ = day.replace(hour=int(start[:2]), minute=int(start[3:]), second=0) - timedelta(minutes=30)
+    return at_
+
+
 def news_card(c, rules):
     by = {r["id"]: r for r in rules["rules"]}
     r = by[c["rule"]]
@@ -69,10 +100,13 @@ def news_card(c, rules):
         if s["name"] not in names:
             names.add(s["name"])
             out.append({"name": s["name"], "url": s["url"]})
-    return {"id": c["id"], "when": c["when"], "level": c["level"], "title": title, "lines": lines, "cases": [{"label": None, "moves": m}] if m else [], "sources": out[:4]}
+    card = {"id": c["id"], "when": c["when"], "level": c["level"], "title": title, "lines": lines, "cases": [{"label": None, "moves": m}] if m else [], "sources": out[:4]}
+    if confirmed(c, rules) and (c["level"] == 3 or c.get("event")):  # only this rings on the phone: very big news and the result of an event
+        card["alert"] = {"title": title, "text": joined(lines[:1], card["cases"])}
+    return card
 
 
-def coming_card(ev, day, t, rules, cfg, state):
+def coming_card(ev, day, t, rules, cfg, state, settings=None):
     r = next(x for x in rules["rules"] if x["id"] == ev)
     e = r["event"]
     lines, exp = events.before_lines(ev, day, {ev: r, "texts": rules["texts"]}, cfg, state)
@@ -82,8 +116,13 @@ def coming_card(ev, day, t, rules, cfg, state):
         if x and x["name"] != src[0]["name"]:
             src.append({"name": x["name"], "url": x["url"]})
     label = lambda c: c.get("expected" if exp else "last") or c["last"]
-    return {"id": f"{ev}-{day}", "when": iso(t), "level": e["level"], "title": r["name"], "lines": lines,
+    card = {"id": f"{ev}-{day}", "when": iso(t), "level": e["level"], "title": r["name"], "lines": lines,
             "cases": [{"label": label(e["case_" + s]), "moves": moves(r, s, rules)} for s in ("a", "b")], "sources": src}
+    if settings:
+        i = t.astimezone(IST)
+        card["alert"] = {"at": iso(remind_at(t, settings)), "text": joined(lines, card["cases"]),
+                         "title": {"en": f"Today {spoken(i, 'en')}: {r['name']['en']}", "mr": f"आज {spoken(i, 'mr')}: {r['name']['mr']}"}}
+    return card
 
 
 def choose(state, rules, now):
@@ -111,8 +150,8 @@ def build(state, rules, cfg, settings, now):
     chosen, left = choose(state, rules, now)
     shown = {c["id"] for c in chosen}
     soon = [e for e in events.coming(cfg, state, now, rules["limits"]["coming_days"]) if f"{e[0]}-{e[1]}" not in shown]
-    return {"v": 1, "updated": iso(now), "addresses": settings["addresses"], "labels": rules["labels"],
-            "coming": [coming_card(ev, d, t, rules, cfg, state) for ev, d, t in soon], "news": [news_card(c, rules) for c in chosen]}, left
+    return {"v": 1, "updated": iso(now), "addresses": settings["addresses"], "labels": rules["labels"], "quiet": settings["app_quiet"],
+            "coming": [coming_card(ev, d, t, rules, cfg, state, settings) for ev, d, t in soon], "news": [news_card(c, rules) for c in chosen]}, left
 
 
 def check(n):
@@ -158,6 +197,9 @@ def check(n):
                 text(m["text"], w + " move")
                 if m["dir"] not in ("up", "down", "flat", "unclear"):
                     bad.append(w + ": dir")
+        if "alert" in c:
+            text(c["alert"]["title"], w + " alert title")
+            text(c["alert"]["text"], w + " alert text")
         if not c["sources"] or not all(s["name"] and re.match(r"https?://", s["url"]) for s in c["sources"]):
             bad.append(w + ": sources")
     if [c["when"] for c in n["coming"]] != sorted(c["when"] for c in n["coming"]):
