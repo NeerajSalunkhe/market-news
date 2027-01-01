@@ -159,7 +159,8 @@ class Bot:
             except Exception as e:
                 ids, bad = [], "answer not readable: " + why(e)
             if bad:
-                log("story not taken:", bad)
+                f = bad.lstrip("!").split(" ")[0]
+                log("story not taken:", bad, "|", s.get("title_en") if isinstance(s, dict) else "", "|", str(s.get(f, ""))[:160] if isinstance(s, dict) else "")
                 right = [n for n in ids if isinstance(n, int) and 1 <= n <= len(gs)]
                 failed.update({n: bad for n in right})
                 again = again or not right  # nobody knows which headline it was: ask for all of them once more

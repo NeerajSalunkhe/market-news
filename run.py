@@ -22,7 +22,7 @@ def example(text, now):
     return {"k": util.key(text), "title": text, "text": "", "url": "https://example.org/" + util.key(text), "site": "Example", "official": True, "when": iso(now), "rules": [], "expect": [], "tries": 0}
 
 
-def test(net):
+def test(net, store=None):
     """Looks at every key and lets Gemini choose from 15 example headlines. One request. Nothing is published."""
     bot, now = make(net, None), net.now()
     log("KEYS:")
@@ -52,6 +52,15 @@ def test(net):
             log("\n ", c["rule"], c["side"], c["level"], "|", c["title"]["en"], "|", c["title"]["mr"])
             for l in c["lines"]:
                 log("   ", l["en"], "|", l["mr"])
+        real = (store.load() if store else None) or {}
+        if real.get("queue"):
+            log("\nREAL HEADLINES THAT ARE WAITING:", len(real["queue"]))
+            bot.state["cards"] = []
+            bot.headlines(now, look=real["queue"], example=True)
+            for c in bot.state["cards"]:
+                log("\n ", c["rule"], c["side"], c["level"], "|", c["title"]["en"], "|", c["title"]["mr"], "|", c["heads"][0])
+                for l in c["lines"]:
+                    log("   ", l["en"], "|", l["mr"])
 
 
 def report(state):
@@ -71,7 +80,7 @@ def main():
     github = bool(os.environ.get("GITHUB_ACTIONS"))
     store = GitHub(net) if github else Folder(os.path.join(util.HERE, "out"))
     if "--test" in sys.argv:
-        return test(net)
+        return test(net, store)
     if "--report" in sys.argv:
         return report(store.load() or {"cards": [], "dropped": [], "counts": {}})
     bot = make(net, store.load())
