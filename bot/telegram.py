@@ -1,4 +1,4 @@
-"""Messages to the owner only. English, short. Never to anyone else."""
+"""Messages, English and short. News goes to every chat in TELEGRAM_CHAT_IDS (people, or a channel). Problems go only to the owner."""
 import re
 from .util import IST, iso, log, why
 
@@ -7,26 +7,29 @@ class Telegram:
     def __init__(self, net, state, token, ids):
         self.net, self.state, self.token = net, state, token
         self.ids = [x for x in re.split(r"[,\s]+", ids or "") if x]
+        self.owner = [x for x in self.ids if x.isdigit()][:1]  # the first person. Channels (@name, -100...) never get problems
 
-    def send(self, text):
+    def send(self, text, ids=None):
         log("Telegram:", text.replace("\n", " | "))
         if not self.token:
             return False
         ok = False
-        for i in self.ids:
+        for i in self.ids if ids is None else ids:
             try:
                 self.net.text(f"https://api.telegram.org/bot{self.token}/sendMessage", data={"chat_id": i, "text": text[:3500], "disable_web_page_preview": True})
                 ok = True
             except Exception as e:
                 log("Telegram not sent:", why(e))
+                if i not in self.owner:
+                    self.problem(f"chat-{self.ids.index(i) + 1}", f"Telegram could not write to chat {self.ids.index(i) + 1} of TELEGRAM_CHAT_IDS ({why(e)}). A channel needs the bot as administrator; a person may have blocked the bot.")
         return ok
 
-    def once(self, name, text):
+    def once(self, name, text, ids=None):
         """News: each one only once."""
         if name not in self.state["told"]:
             self.state["told"][name] = iso(self.net.now())
-            self.send(text)
+            self.send(text, ids)
 
     def problem(self, name, text):
-        """Problems: each one once a day."""
-        self.once(f"problem-{name}-{self.net.now().astimezone(IST).date()}", "⚠ " + text)
+        """Problems: each one once a day, only to the owner."""
+        self.once(f"problem-{name}-{self.net.now().astimezone(IST).date()}", "⚠ " + text, self.owner)

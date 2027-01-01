@@ -216,7 +216,7 @@ ok("no message before 3 hours", not any("has not worked" in t for _, t in net.se
 for i in range(14):
     net.t += timedelta(minutes=15)
     b.run()
-ok("after 3 hours one message for each source and person", len([t for _, t in net.sent if "has not worked" in t]) == 4, [t for _, t in net.sent if "has not" in t])
+ok("after 3 hours one message for each source, only to the owner", [i for i, t in net.sent if "has not worked" in t] == ["111", "111"], [t for _, t in net.sent if "has not" in t])
 
 net, b = make(ist("2026-12-16T11:00"))
 put_all(net, [H])
@@ -663,6 +663,31 @@ net.brain = lambda q: {"stories": [dict(s, level=2) for s in reader(q)["stories"
 put_all(net, [H])
 ok("smaller news does not ring", "alert" not in b.run()["news"][0])
 ok("the quiet hours stand in the file", b.file()["quiet"] == ["22:00", "07:00"])
+
+# who gets what on Telegram
+from bot.telegram import Telegram
+class Post:
+    def __init__(self, bad=()):
+        self.out, self.bad = [], bad
+    def now(self):
+        return ist("2027-01-08T19:05")
+    def text(self, url, data=None):
+        if data["chat_id"] in self.bad:
+            raise RuntimeError("403 for " + url)
+        self.out.append((data["chat_id"], data["text"]))
+def post(ids, bad=()):
+    p = Post(bad)
+    t = Telegram(p, {"told": {}}, "99:telegram-test", ids)
+    t.once("card-1", "News")
+    t.problem("x", "Broken")
+    return p.out
+ok("channel: news for all, problems only for the owner", post("111,@news_x") == [("111", "News"), ("@news_x", "News"), ("111", "⚠ Broken")], post("111,@news_x"))
+ok("the same if the channel stands first, or has a number", post("@news_x, 111") == [("@news_x", "News"), ("111", "News"), ("111", "⚠ Broken")] and post("-100777 111") == [("-100777", "News"), ("111", "News"), ("111", "⚠ Broken")])
+ok("a friend gets no problems", [i for i, t in post("111,222") if t.startswith("⚠")] == ["111"])
+ok("only a channel: it gets no problems", post("@news_x") == [("@news_x", "News")])
+x = post("111,@news_x,222", bad=("@news_x",))
+ok("channel does not work: the others get the news, the owner a hint", [i for i, _ in x] == ["111", "111", "222", "111"] and "chat 2 of TELEGRAM_CHAT_IDS" in x[1][1] and "administrator" in x[1][1] and not any("telegram-test" in t or "news_x" in t for _, t in x), x)
+ok("owner blocked the bot: the channel still gets the news, no endless messages", post("111,@news_x", bad=("111",)) == [("@news_x", "News")])
 
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile
