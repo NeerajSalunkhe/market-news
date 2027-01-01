@@ -79,8 +79,9 @@ def read_all(net, sources, state, now):
     def one(f):
         for turn in (1, 2):
             try:
-                items = READ[f["kind"]](net.text(f["url"]), now)
-                if not items:
+                page = net.text(f["url"])
+                items = READ[f["kind"]](page, now)
+                if not items and not (f["kind"] == "pib" and "No Release Found" in page):  # PIB shows only today: empty after midnight is fine
                     raise ValueError("empty")
                 return f, items, None
             except Exception as e:  # a broken feed must never stop the run

@@ -144,7 +144,12 @@ class Bot:
             return False
         gs = self.groups(qs)[-80:]
         note = "LEFT OUT TODAY. Choose only a story that was clearly left out by mistake (number | time in India | sites | headline):" if look is not None and not example else ""
-        a = self.gem.ask(prompt("headlines.txt") + "\n\n" + prompt("headlines_more.txt"), self.question(gs, now, note), HEADLINES, important=important)
+        ask = lambda more="": self.gem.ask(prompt("headlines.txt") + "\n\n" + prompt("headlines_more.txt"), self.question(gs, now, note) + more, HEADLINES, important=important)
+        a = ask()
+        if self.not_marathi(a):  # happens now and then, mostly with many headlines: ask once more at once
+            log("English in", self.not_marathi(a), "Marathi texts, asking again")
+            b = ask("\n\nIMPORTANT: title_mr, what_mr and why_mr must be Marathi sentences in Devanagari letters. Your last answer had English there.")
+            a = b if isinstance(b, dict) and self.not_marathi(b) < self.not_marathi(a) else a
         if not isinstance(a, dict) or not isinstance(a.get("stories"), list):
             return False  # nothing is lost: the headlines stay in the queue
         log("Gemini chose", len(a["stories"]), "stories from", len(gs), "headlines")
@@ -187,6 +192,13 @@ class Bot:
         inside = {id(q) for g in gs for q in g["q"]}
         self.state["queue"] = [q for q in self.state["queue"] if id(q) not in inside] + keep
         return True
+
+    @staticmethod
+    def not_marathi(a):
+        """How many Marathi texts of the answer have no Marathi letter."""
+        ss = a.get("stories") if isinstance(a, dict) else None
+        return sum(not re.search(r"[\u0900-\u097F]", str(s.get(f, ""))) for s in ss if isinstance(s, dict) for f in ("title_mr", "what_mr", "why_mr")
+                   if not (f == "title_mr" and s.get("rule") == "share_move")) if isinstance(ss, list) else 0
 
     def wrong(self, s, gs, ids, now):
         """Step 7 for one story. A text with "!" in front is a final no, without it Gemini is asked once more."""

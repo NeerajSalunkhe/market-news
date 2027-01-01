@@ -599,6 +599,25 @@ ok("the thinking level is sent", net.asked[-1]["generationConfig"]["thinkingConf
 
 ok("single Hindi words become Marathi", words.marathi("तेल सस्ते झाले और भाव ज्यादा नहीं.") == "तेल स्वस्त झाले आणि भाव जास्त नाही." and words.marathi("सस्तेपणा") == "सस्तेपणा")
 
+# English in the Marathi fields: one more question at once
+net, b = make(ist("2026-12-16T11:00"))
+put_all(net, [H])
+def lazy(q, n=[0]):
+    n[0] += 1
+    a = reader(q)
+    if n[0] == 1:
+        for x in a["stories"]:
+            x["what_mr"] = x["what_en"]
+    return a
+net.brain = lazy
+ok("English instead of Marathi: asked again at once, card is there", len(b.run()["news"]) == 1 and len(net.asked) == 2 and "IMPORTANT: title_mr" in net.asked[-1]["contents"][0]["parts"][0]["text"])
+for page, n in (("<div>No Release Found</div>", 0), ("<html>something else</html>", 1)):
+    st = {"sources": {}}
+    class One:
+        text, sleep = staticmethod(lambda u, **k: page), staticmethod(lambda s: None)
+    feeds.read_all(One, {"feeds": [{"name": "PIB", "url": "x", "kind": "pib", "official": True}]}, st, ist("2027-01-02T00:05"))
+    ok("PIB after midnight: " + ("empty is fine" if not n else "a strange page is a problem"), ("fails_since" in st["sources"]["PIB"]) == bool(n), st)
+
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile
 from bot import store
