@@ -597,6 +597,8 @@ ok("0.5% for 50 basis points is not invented, 0.7% is", not words.invented("RBI 
 ok("Hindi words are found, Marathi ones are not", words.HINDI.search("तेल सस्ते झाले") and not words.HINDI.search("तेल स्वस्त झाले. हे सोन्यासाठी चांगले असते, भाव वाढू शकतो."))
 ok("the thinking level is sent", net.asked[-1]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "high"})
 
+ok("single Hindi words become Marathi", words.marathi("तेल सस्ते झाले और भाव ज्यादा नहीं.") == "तेल स्वस्त झाले आणि भाव जास्त नाही." and words.marathi("सस्तेपणा") == "सस्तेपणा")
+
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile
 from bot import store

@@ -153,6 +153,7 @@ class Bot:
         used, failed, again = set(), {}, False
         for s in a["stories"]:
             try:
+                s.update({f: words.marathi(s[f]) for f in ("title_mr", "what_mr", "why_mr") if isinstance(s.get(f), str)})
                 ids = [n for n in dict.fromkeys(s["ids"]) if n not in used]
                 bad = self.wrong(s, gs, ids, now)
             except Exception as e:
@@ -380,6 +381,7 @@ class Bot:
             good = []
             for r in x.get("reasons") or []:
                 en, mr = str(r.get("en", "")).strip(), str(r.get("mr", "")).strip()
+                en, mr = words.plain_words(en or ""), words.plain_words(words.marathi(mr or ""))
                 ok = en and mr and re.search(r"[\u0900-\u097F]", mr) and not re.search(r"[\u0900-\u097F]|[<>{}]|\d", en) and not re.search(r"[<>{}]|[\d०-९]", mr) and not words.HINDI.search(mr) and len(en.split()) < 26
                 names = {links[n - 1]["s"] for n in r.get("links") or [] if isinstance(n, int) and 1 <= n <= len(links)}
                 own = 0 in (r.get("links") or []) and c["share"].get("symbol") in (said or {})
