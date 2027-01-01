@@ -1,0 +1,9 @@
+out/
+__pycache__/
+*.pyc
+.env
+*.key
+.DS_Store
+tests/files/
+ORDER.md
+PROGRESS.md

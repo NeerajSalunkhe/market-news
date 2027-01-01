@@ -1,0 +1,408 @@
+{
+  "about": "All rules, limits, names and effects. Words: whole word; with * at the end = beginning of a word. A headline counts for a rule if one of 'words' stands in it, and one of 'with' too (if 'with' is there).",
+  "limits": {
+    "cards_a_day": 8,
+    "share_cards_a_day": 3,
+    "sites_needed": 2,
+    "days_shown": 3,
+    "coming_days": 14,
+    "share_percent": 10,
+    "nifty_share_percent": 5,
+    "share_traded_crore": 50,
+    "same_share_days": 5,
+    "nifty_percent": 1.5,
+    "most_reasons": 3,
+    "expected_days_before": 5
+  },
+  "texts": {
+    "gold_up": {"en": "Gold may rise", "mr": "सोने वाढू शकते"},
+    "gold_up_small": {"en": "Gold may rise a little", "mr": "सोने थोडे वाढू शकते"},
+    "gold_down": {"en": "Gold may fall", "mr": "सोने घसरू शकते"},
+    "gold_down_small": {"en": "Gold may fall a little", "mr": "सोने थोडे घसरू शकते"},
+    "gold_flat": {"en": "Little effect on gold", "mr": "सोन्यावर फार परिणाम नाही"},
+    "nifty_up": {"en": "Nifty may rise", "mr": "निफ्टी वाढू शकतो"},
+    "nifty_up_small": {"en": "Nifty may rise a little", "mr": "निफ्टी थोडा वाढू शकतो"},
+    "nifty_down": {"en": "Nifty may fall", "mr": "निफ्टी घसरू शकतो"},
+    "nifty_down_small": {"en": "Nifty may fall a little", "mr": "निफ्टी थोडा घसरू शकतो"},
+    "nifty_flat": {"en": "Little effect on Nifty", "mr": "निफ्टीवर फार परिणाम नाही"},
+    "unclear": {"en": "The effect is not clear yet", "mr": "परिणाम अजून स्पष्ट नाही"},
+    "one_source": {"en": "Not confirmed yet", "mr": "अजून खात्री झालेली नाही"},
+    "as_expected": {"en": "As expected. Little effect.", "mr": "अंदाजाप्रमाणे. फार परिणाम नाही."},
+    "as_last": {"en": "About the same as last time. Little effect.", "mr": "मागच्या वेळेसारखेच. फार परिणाम नाही."},
+    "no_reason": {"en": "Reason not known yet.", "mr": "कारण अजून समजलेले नाही."},
+    "reason": {"en": "Likely reason", "mr": "संभाव्य कारण"},
+    "title_expected": {"en": "{x}: as expected", "mr": "{x}: अंदाजाप्रमाणे"},
+    "title_last": {"en": "{x}: little change", "mr": "{x}: फार बदल नाही"},
+    "experts": {"en": "Experts expect: {x}.", "mr": "तज्ज्ञांचा अंदाज: {x}."},
+    "last_was": {"en": "Last time: {x}.", "mr": "मागच्या वेळी: {x}."},
+    "jobs_up": {"en": "{x} new jobs", "mr": "{x} नवीन नोकऱ्या"},
+    "jobs_down": {"en": "{x} jobs lost", "mr": "{x} नोकऱ्या कमी"},
+    "no_change": {"en": "no change", "mr": "बदल नाही"},
+    "gold_down_title": {"en": "Gold fell {p}% today", "mr": "सोने आज {p}% घसरले"},
+    "gold_up_title": {"en": "Gold rose {p}% today", "mr": "सोने आज {p}% वाढले"},
+    "gold_line": {"en": "This is the price change of a gold fund on the NSE.", "mr": "NSE वरच्या सोन्याच्या फंडाच्या भावावरून हा बदल काढला आहे."}
+  },
+  "labels": {
+    "page": {"en": "Market news", "mr": "बाजाराच्या बातम्या"},
+    "coming": {"en": "Coming up", "mr": "पुढे येणाऱ्या बातम्या"},
+    "today": {"en": "Today", "mr": "आज"},
+    "yesterday": {"en": "Yesterday", "mr": "काल"},
+    "none": {"en": "No big news today.", "mr": "आज मोठी बातमी नाही."},
+    "late": {"en": "News is coming late today.", "mr": "आज बातम्या उशिरा येत आहेत."},
+    "offline": {"en": "No internet. These are the last saved news.", "mr": "इंटरनेट नाही. या आधीच्या बातम्या आहेत."},
+    "updated": {"en": "Updated", "mr": "शेवटचे अपडेट"},
+    "source": {"en": "Source", "mr": "स्रोत"}
+  },
+  "share_texts": {
+    "title_down": {"en": "{name}: big fall", "mr": "{name}: शेअर खूप पडला"},
+    "title_up": {"en": "{name}: big rise", "mr": "{name}: शेअर खूप वाढला"},
+    "today_down": {"en": "The share fell a lot today. The exact number comes in the evening.", "mr": "शेअर आज खूप पडला. नेमका आकडा संध्याकाळी येईल."},
+    "today_up": {"en": "The share rose a lot today. The exact number comes in the evening.", "mr": "शेअर आज खूप वाढला. नेमका आकडा संध्याकाळी येईल."},
+    "day_down": {"en": "The share fell {p}% in one day: from ₹{a} to ₹{b}.", "mr": "शेअर एका दिवसात {p}% पडला: ₹{a} वरून ₹{b} वर."},
+    "day_up": {"en": "The share rose {p}% in one day: from ₹{a} to ₹{b}.", "mr": "शेअर एका दिवसात {p}% वाढला: ₹{a} वरून ₹{b} वर."},
+    "days_down": {"en": "The share fell {p}% in {n} days: from ₹{a} to ₹{b}.", "mr": "शेअर {n} दिवसांत {p}% पडला: ₹{a} वरून ₹{b} वर."},
+    "days_up": {"en": "The share rose {p}% in {n} days: from ₹{a} to ₹{b}.", "mr": "शेअर {n} दिवसांत {p}% वाढला: ₹{a} वरून ₹{b} वर."},
+    "nifty_down": {"en": "The Nifty fell {p}% today", "mr": "निफ्टी आज {p}% पडला"},
+    "nifty_up": {"en": "The Nifty rose {p}% today", "mr": "निफ्टी आज {p}% वाढला"},
+    "nifty_line": {"en": "It went from {a} to {b} points.", "mr": "तो {a} वरून {b} वर गेला."}
+  },
+  "drop": [
+    {
+      "name": "share tips",
+      "re": "stocks? to (buy|watch|sell|track|trade)|shares? to (buy|watch|sell)|buy or sell|should you (buy|sell|invest)|top picks?|multibagger|stock picks?|stocks? in (focus|news)|to be in focus|trade setup|trading ideas?|smallcap gems|dividend stocks"
+    },
+    {
+      "name": "price target or broker call",
+      "re": "target price|price target|(raises?|cuts?|hikes?|ups?) target|\\b(upgrade|downgrade)s? (to|stock|shares?|rating on)|brokerages?|initiates? coverage|(overweight|underweight|outperform|buy|sell|hold) (rating|call)|(buy|sell) call"
+    },
+    {
+      "name": "forecast or opinion",
+      "re": "\\b(experts?|analysts?) (says?|sees?|believes?|expects?)|says? (an )?(expert|analyst)|\\b(nifty|sensex|gold|silver|rupee|shares?|stocks?|index|oil|crude|brent)\\b.{0,40}\\b(may|might|could|can|will|to) (touch|hit|cross|reach|test)\\b|(market|weekly|technical) outlook|outlook (for|:)|prediction|technical (view|analysis|picks?)|support and resistance|week ahead|what to expect|how to |explained|explainer|opinion|view:|why you|things to know|factors to watch|key triggers"
+    },
+    {
+      "name": "normal market report",
+      "re": "(sensex|nifty|markets?)[^%]*\\b(ends?|closes?|opens?|settles?) (flat|higher|lower|up|down|\\d+)[^%]*$|live (updates?|blog|news)|stock market live|closing bell|opening bell|pre-?market|gift nifty|market wrap|market highlights"
+    },
+    {"name": "IPO numbers", "re": "subscribed|subscription status|\\bgmp\\b|gr[ea]y market|allotment|listing (gains?|price|today)|price band|\\bipo\\b.*(opens?|day \\d|review|apply)"},
+    {"name": "small order", "re": "(wins?|bags?|secures?|receives?|gets?) .*\\b(orders?|contracts?|projects?)\\b"},
+    {"name": "gold rates of cities", "re": "gold (and silver )?(rates?|prices?) (today|in (mumbai|delhi|chennai|pune|kolkata|bengaluru|hyderabad))|(rates?|prices?) in your city|24k|22k|22 carat|24 carat"},
+    {"name": "crypto", "re": "bitcoin|crypto|ethereum|dogecoin|stablecoin"},
+    {"name": "personal finance", "re": "credit cards?|personal loan|home loan tips|itr filing|income tax return|retirement plan|\\bsip\\b calculator|best (fd|fixed deposit)|savings account"}
+  ],
+  "urgent": ["war", "attack*", "missile*", "invasion", "ceasefire", "emergency", "surprise", "crash*", "plunge*", "default*", "collapse*", "bank failure", "circuit breaker", "halted", "hikes rate*", "cuts rate*", "repo rate"],
+  "rules": [
+    {
+      "id": "us_jobs",
+      "name": {"en": "US jobs report", "mr": "अमेरिकेतील नोकऱ्यांचा अहवाल"},
+      "only_if": "official monthly number",
+      "official": true,
+      "a": {"means": "more jobs", "gold": "down", "nifty": "down_small"},
+      "b": {"means": "fewer jobs", "gold": "up", "nifty": "up_small"},
+      "words": ["nonfarm", "non-farm", "payroll*", "jobs report", "us jobs", "us job growth"],
+      "event": {
+        "level": 3,
+        "surprise": 30000,
+        "unit": "jobs",
+        "about": {"en": "This number shows how many new jobs came in the US last month.", "mr": "मागच्या महिन्यात अमेरिकेत किती नवीन नोकऱ्या आल्या, हे यातून कळते."},
+        "case_a": {"expected": {"en": "More jobs than expected", "mr": "अंदाजापेक्षा जास्त नोकऱ्या"}, "last": {"en": "More jobs than last time", "mr": "मागच्या वेळेपेक्षा जास्त नोकऱ्या"}},
+        "case_b": {"expected": {"en": "Fewer jobs than expected", "mr": "अंदाजापेक्षा कमी नोकऱ्या"}, "last": {"en": "Fewer jobs than last time", "mr": "मागच्या वेळेपेक्षा कमी नोकऱ्या"}},
+        "title_a": {"en": "Many new jobs in the US", "mr": "अमेरिकेत खूप नवीन नोकऱ्या"},
+        "title_b": {"en": "Few new jobs in the US", "mr": "अमेरिकेत कमी नवीन नोकऱ्या"},
+        "why_a": {"en": "US interest rates may stay high. Then the dollar gets stronger and gold weaker.", "mr": "अमेरिकेत व्याजदर जास्तच राहू शकतात. मग डॉलर मजबूत होतो आणि सोने घसरते."},
+        "why_b": {"en": "US interest rates may come down. Then the dollar gets weaker and gold stronger.", "mr": "अमेरिकेत व्याजदर कमी होऊ शकतात. मग डॉलर कमजोर होतो आणि सोने वाढते."},
+        "said": {
+          "up": {"en": "{x} new jobs came in the US.", "mr": "अमेरिकेत {x} नवीन नोकऱ्या आल्या."},
+          "down": {"en": "{x} jobs were lost in the US.", "mr": "अमेरिकेत {x} नोकऱ्या कमी झाल्या."},
+          "expected_up": {"en": "{x} were expected.", "mr": "अंदाज {x} चा होता."},
+          "expected_down": {"en": "A loss of {x} was expected.", "mr": "{x} नोकऱ्या कमी होतील असा अंदाज होता."},
+          "last_up": {"en": "Last time {x} came.", "mr": "मागच्या वेळी {x} आल्या होत्या."},
+          "last_down": {"en": "Last time {x} were lost.", "mr": "मागच्या वेळी {x} कमी झाल्या होत्या."}
+        },
+        "many": 100000,
+        "title_a_small": {"en": "US jobs: a little better", "mr": "अमेरिकेतील नोकऱ्या: थोडी सुधारणा"}
+      }
+    },
+    {
+      "id": "us_cpi",
+      "name": {"en": "US inflation", "mr": "अमेरिकेतील महागाई"},
+      "only_if": "official monthly number",
+      "official": true,
+      "a": {"means": "higher", "gold": "down", "nifty": "down"},
+      "b": {"means": "lower", "gold": "up", "nifty": "up"},
+      "words": ["us inflation", "us cpi", "us consumer price*", "american inflation", "us retail inflation"],
+      "event": {
+        "level": 3,
+        "surprise": 0.1,
+        "unit": "prices",
+        "about": {"en": "This number shows how fast prices rise in the US.", "mr": "अमेरिकेत भाव किती वेगाने वाढतात, हे यातून कळते."},
+        "case_a": {"expected": {"en": "Higher than expected", "mr": "अंदाजापेक्षा जास्त"}, "last": {"en": "Higher than last time", "mr": "मागच्या वेळेपेक्षा जास्त"}},
+        "case_b": {"expected": {"en": "Lower than expected", "mr": "अंदाजापेक्षा कमी"}, "last": {"en": "Lower than last time", "mr": "मागच्या वेळेपेक्षा कमी"}},
+        "title_a": {"en": "Inflation in the US is high", "mr": "अमेरिकेत महागाई जास्त"},
+        "title_b": {"en": "Inflation in the US is lower", "mr": "अमेरिकेत महागाई कमी"},
+        "why_a": {"en": "US interest rates may stay high. That is bad for gold and shares.", "mr": "अमेरिकेत व्याजदर जास्तच राहू शकतात. हे सोन्यासाठी आणि शेअर बाजारासाठी वाईट असते."},
+        "why_b": {"en": "US interest rates may come down. That is good for gold and shares.", "mr": "अमेरिकेत व्याजदर कमी होऊ शकतात. हे सोन्यासाठी आणि शेअर बाजारासाठी चांगले असते."},
+        "said": {
+          "year": {"en": "Prices in the US are {x}% higher than a year ago.", "mr": "अमेरिकेत एका वर्षात भाव {x}% वाढले."},
+          "year_down": {"en": "Prices in the US are {x}% lower than a year ago.", "mr": "अमेरिकेत एका वर्षात भाव {x}% कमी झाले."},
+          "month": {"en": "Prices in the US rose {x}% in one month.", "mr": "अमेरिकेत एका महिन्यात भाव {x}% वाढले."},
+          "month_down": {"en": "Prices in the US fell {x}% in one month.", "mr": "अमेरिकेत एका महिन्यात भाव {x}% कमी झाले."},
+          "expected": {"en": "{x}% was expected.", "mr": "अंदाज {x}% चा होता."},
+          "last": {"en": "Last time it was {x}%.", "mr": "मागच्या वेळी हा आकडा {x}% होता."}
+        }
+      }
+    },
+    {
+      "id": "fed",
+      "name": {"en": "US interest rate (Fed)", "mr": "अमेरिकेचा व्याजदर (Fed)"},
+      "only_if": "decision, or a clear change in its plan",
+      "a": {"means": "higher or stricter", "gold": "down", "nifty": "down"},
+      "b": {"means": "lower or softer", "gold": "up", "nifty": "up"},
+      "words": ["fomc", "federal reserve", "fed", "powell", "warsh", "us interest rate*", "us rate*"],
+      "with": ["rate*", "hike*", "cut*", "pause*", "minutes", "meeting", "hawkish", "dovish", "inflation", "policy", "emergency"],
+      "event": {
+        "level": 3,
+        "surprise": 0,
+        "unit": "rate",
+        "about": {"en": "The US central bank (Fed) decides how much interest loans cost there.", "mr": "अमेरिकेची मध्यवर्ती बँक (Fed) तिथला व्याजदर ठरवते."},
+        "case_a": {"expected": {"en": "Higher or stricter than expected", "mr": "अंदाजापेक्षा जास्त किंवा कडक"}, "last": {"en": "Rate goes up, or stricter words", "mr": "व्याजदर वाढला किंवा भूमिका कडक झाली"}},
+        "case_b": {"expected": {"en": "Lower or softer than expected", "mr": "अंदाजापेक्षा कमी किंवा नरम"}, "last": {"en": "Rate comes down, or softer words", "mr": "व्याजदर कमी झाला किंवा भूमिका नरम झाली"}},
+        "title_a": {"en": "US central bank gets stricter", "mr": "अमेरिकेची मध्यवर्ती बँक आणखी कडक"},
+        "title_b": {"en": "US central bank gets softer", "mr": "अमेरिकेची मध्यवर्ती बँक आता नरम"},
+        "why_a": {"en": "The dollar gets stronger. Big investors may take money out of India.", "mr": "डॉलर मजबूत होतो. मोठे गुंतवणूकदार भारतातून पैसे काढू शकतात."},
+        "why_b": {"en": "The dollar gets weaker. More money may come to India and into gold.", "mr": "डॉलर कमजोर होतो. भारतात आणि सोन्यात जास्त पैसे येऊ शकतात."},
+        "said": {
+          "up": {"en": "The US interest rate went up from {b}% to {x}%.", "mr": "अमेरिकेचा व्याजदर {b}% वरून वाढून {x}% झाला."},
+          "down": {"en": "The US interest rate came down from {b}% to {x}%.", "mr": "अमेरिकेचा व्याजदर {b}% वरून कमी होऊन {x}% झाला."},
+          "same": {"en": "The US interest rate stays at {x}%.", "mr": "अमेरिकेचा व्याजदर {x}% वरच आहे, बदल झाला नाही."},
+          "expected": {"en": "{x}% was expected.", "mr": "अंदाज {x}% चा होता."},
+          "expected_same": {"en": "No change was expected.", "mr": "बदल होणार नाही, असा अंदाज होता."},
+          "last": {"en": "The rate now is {x}%.", "mr": "आत्ताचा व्याजदर {x}% आहे."},
+          "stricter": {"en": "The bank now speaks more strictly than last time.", "mr": "बँकेची भाषा आता मागच्या वेळेपेक्षा कडक आहे."},
+          "softer": {"en": "The bank now speaks more softly than last time.", "mr": "बँकेची भाषा आता मागच्या वेळेपेक्षा नरम आहे."}
+        }
+      }
+    },
+    {
+      "id": "rbi",
+      "name": {"en": "RBI interest rate", "mr": "RBI चा व्याजदर"},
+      "only_if": "decision, or a surprise step",
+      "a": {"means": "higher or stricter", "nifty": "down"},
+      "b": {"means": "lower or softer", "nifty": "up"},
+      "words": ["repo rate", "rbi", "reserve bank", "monetary policy committee", "mpc", "cash reserve ratio", "crr"],
+      "with": ["repo*", "rate*", "hike*", "cut*", "surprise", "crr", "policy", "stance", "emergency", "liquidity"],
+      "event": {
+        "level": 3,
+        "surprise": 0,
+        "unit": "rate",
+        "about": {"en": "The RBI decides how much interest loans cost in India.", "mr": "भारतात कर्जावर किती व्याज लागेल, हे RBI ठरवते."},
+        "case_a": {"expected": {"en": "Higher or stricter than expected", "mr": "अंदाजापेक्षा जास्त किंवा कडक"}, "last": {"en": "Rate goes up, or stricter words", "mr": "व्याजदर वाढला किंवा भूमिका कडक झाली"}},
+        "case_b": {"expected": {"en": "Lower or softer than expected", "mr": "अंदाजापेक्षा कमी किंवा नरम"}, "last": {"en": "Rate comes down, or softer words", "mr": "व्याजदर कमी झाला किंवा भूमिका नरम झाली"}},
+        "title_a": {"en": "RBI gets stricter", "mr": "RBI ची भूमिका आणखी कडक"},
+        "title_b": {"en": "RBI gets softer", "mr": "RBI ची भूमिका आता नरम"},
+        "why_a": {"en": "Loans cost more. People and companies then spend less.", "mr": "कर्ज महाग होते. मग लोक आणि कंपन्या कमी खर्च करतात."},
+        "why_b": {"en": "Loans cost less. People and companies then spend more.", "mr": "कर्ज स्वस्त होते. मग लोक आणि कंपन्या जास्त खर्च करतात."},
+        "said": {
+          "up": {"en": "The RBI interest rate went up from {b}% to {x}%.", "mr": "RBI चा व्याजदर {b}% वरून वाढून {x}% झाला."},
+          "down": {"en": "The RBI interest rate came down from {b}% to {x}%.", "mr": "RBI चा व्याजदर {b}% वरून कमी होऊन {x}% झाला."},
+          "same": {"en": "The RBI interest rate stays at {x}%.", "mr": "RBI चा व्याजदर {x}% वरच आहे, बदल झाला नाही."},
+          "expected": {"en": "{x}% was expected.", "mr": "अंदाज {x}% चा होता."},
+          "expected_same": {"en": "No change was expected.", "mr": "बदल होणार नाही, असा अंदाज होता."},
+          "last": {"en": "The rate now is {x}%.", "mr": "आत्ताचा व्याजदर {x}% आहे."},
+          "stricter": {"en": "The bank now speaks more strictly than last time.", "mr": "बँकेची भाषा आता मागच्या वेळेपेक्षा कडक आहे."},
+          "softer": {"en": "The bank now speaks more softly than last time.", "mr": "बँकेची भाषा आता मागच्या वेळेपेक्षा नरम आहे."}
+        }
+      }
+    },
+    {
+      "id": "in_cpi",
+      "name": {"en": "Inflation in India", "mr": "भारतातील महागाई"},
+      "only_if": "official monthly number",
+      "official": true,
+      "a": {"means": "higher", "nifty": "down_small"},
+      "b": {"means": "lower", "nifty": "up_small"},
+      "words": ["retail inflation", "india inflation", "cpi inflation", "india's inflation", "consumer price index", "india cpi"],
+      "event": {
+        "level": 2,
+        "surprise": 0.1,
+        "unit": "prices",
+        "about": {"en": "This number shows how fast prices rise in India.", "mr": "भारतात भाव किती वेगाने वाढतात, हे यातून कळते."},
+        "case_a": {"expected": {"en": "Higher than expected", "mr": "अंदाजापेक्षा जास्त"}, "last": {"en": "Higher than last time", "mr": "मागच्या वेळेपेक्षा जास्त"}},
+        "case_b": {"expected": {"en": "Lower than expected", "mr": "अंदाजापेक्षा कमी"}, "last": {"en": "Lower than last time", "mr": "मागच्या वेळेपेक्षा कमी"}},
+        "title_a": {"en": "Inflation in India is high", "mr": "भारतात महागाई जास्त"},
+        "title_b": {"en": "Inflation in India is lower", "mr": "भारतात महागाई कमी"},
+        "why_a": {"en": "The RBI may keep loans costly for longer.", "mr": "RBI कर्ज आणखी काही काळ महाग ठेवू शकते."},
+        "why_b": {"en": "The RBI may make loans cheaper.", "mr": "RBI कर्ज स्वस्त करू शकते."},
+        "said": {
+          "year": {"en": "Prices in India are {x}% higher than a year ago.", "mr": "भारतात एका वर्षात भाव {x}% वाढले."},
+          "year_down": {"en": "Prices in India are {x}% lower than a year ago.", "mr": "भारतात एका वर्षात भाव {x}% कमी झाले."},
+          "month": {"en": "Prices in India rose {x}% in one month.", "mr": "भारतात एका महिन्यात भाव {x}% वाढले."},
+          "month_down": {"en": "Prices in India fell {x}% in one month.", "mr": "भारतात एका महिन्यात भाव {x}% कमी झाले."},
+          "expected": {"en": "{x}% was expected.", "mr": "अंदाज {x}% चा होता."},
+          "last": {"en": "Last time it was {x}%.", "mr": "मागच्या वेळी हा आकडा {x}% होता."}
+        }
+      }
+    },
+    {
+      "id": "in_gdp",
+      "name": {"en": "Growth of India (GDP)", "mr": "भारताची आर्थिक वाढ (GDP)"},
+      "only_if": "official number",
+      "official": true,
+      "a": {"means": "higher", "nifty": "up_small"},
+      "b": {"means": "lower", "nifty": "down_small"},
+      "words": ["india gdp", "india's gdp", "gdp growth", "gdp estimate*", "gdp grew", "advance estimate*"],
+      "event": {
+        "level": 2,
+        "surprise": 0.2,
+        "unit": "growth",
+        "about": {"en": "GDP is the value of all goods and services made in India. The number shows how fast it grows.", "mr": "GDP म्हणजे देशात तयार झालेला सगळा माल आणि सेवा. तो किती वेगाने वाढतो, हे यातून कळते."},
+        "case_a": {"expected": {"en": "Higher than expected", "mr": "अंदाजापेक्षा जास्त"}, "last": {"en": "Higher than last time", "mr": "मागच्या वेळेपेक्षा जास्त"}},
+        "case_b": {"expected": {"en": "Lower than expected", "mr": "अंदाजापेक्षा कमी"}, "last": {"en": "Lower than last time", "mr": "मागच्या वेळेपेक्षा कमी"}},
+        "title_a": {"en": "India grows faster", "mr": "भारताची आर्थिक वाढ वेगवान"},
+        "title_b": {"en": "India grows more slowly", "mr": "भारताची आर्थिक वाढ मंदावली"},
+        "why_a": {"en": "When the country grows fast, companies sell and earn more.", "mr": "देश वेगाने वाढला, की कंपन्यांची विक्री आणि नफा वाढतो."},
+        "why_b": {"en": "When the country grows slowly, companies sell and earn less.", "mr": "वाढ मंदावली, की कंपन्यांची विक्री आणि नफा कमी होतो."},
+        "said": {
+          "quarter": {"en": "In three months India grew {x}% compared with a year ago.", "mr": "या तीन महिन्यांत भारताची अर्थव्यवस्था मागच्या वर्षीच्या तुलनेत {x}% वाढली."},
+          "year": {"en": "The government thinks India will grow {x}% this year.", "mr": "या वर्षी भारताची अर्थव्यवस्था {x}% वाढेल, असे सरकारला वाटते."},
+          "expected": {"en": "{x}% was expected.", "mr": "अंदाज {x}% चा होता."},
+          "last": {"en": "Last time it was {x}%.", "mr": "मागच्या वेळी हा आकडा {x}% होता."}
+        }
+      }
+    },
+    {
+      "id": "budget",
+      "name": {"en": "Union Budget", "mr": "केंद्रीय अर्थसंकल्प (बजेट)"},
+      "only_if": "the Budget itself",
+      "a": {"means": "good for companies", "nifty": "up"},
+      "b": {"means": "bad for companies", "nifty": "down"},
+      "words": ["union budget", "budget 20*", "budget speech", "sitharaman", "finance minister"],
+      "with": ["budget*"],
+      "event": {
+        "level": 3,
+        "surprise": null,
+        "unit": "none",
+        "about": {"en": "The government says which taxes change and where it will spend money.", "mr": "कोणता कर बदलणार आणि सरकार कुठे खर्च करणार, हे सरकार सांगते."},
+        "case_a": {"last": {"en": "Good for companies", "mr": "कंपन्यांसाठी चांगला"}},
+        "case_b": {"last": {"en": "Bad for companies", "mr": "कंपन्यांसाठी वाईट"}}
+      }
+    },
+    {
+      "id": "war",
+      "name": {"en": "War or tension", "mr": "युद्ध किंवा तणाव"},
+      "only_if": "starts, gets clearly worse, or ends",
+      "a": {"means": "worse", "gold": "up", "nifty": "down"},
+      "b": {"means": "calmer", "gold": "down", "nifty": "up"},
+      "words": ["war", "attack*", "missile*", "airstrike*", "air strike*", "strikes on", "ceasefire", "truce", "peace deal", "peace talks", "invasion", "invade*", "blockade", "hormuz", "nuclear", "retaliat*", "troops"]
+    },
+    {
+      "id": "crude",
+      "name": {"en": "Crude oil", "mr": "कच्चे तेल"},
+      "only_if": "4% or more in a day",
+      "min": {"unit": "percent", "value": 4},
+      "daily": true,
+      "a": {"means": "rises", "gold": "up_small", "nifty": "down"},
+      "b": {"means": "falls", "gold": "down_small", "nifty": "up"},
+      "words": ["oil", "crude", "brent", "wti", "opec*"],
+      "with": ["%", "per cent", "percent", "jump*", "surge*", "soar*", "plunge*", "crash*", "slump*", "tumble*", "spike*"]
+    },
+    {
+      "id": "rupee",
+      "name": {"en": "Rupee against the dollar", "mr": "डॉलरच्या तुलनेत रुपया"},
+      "only_if": "0.5% or more in a day, or a new record low",
+      "min": {"unit": "rupee", "value": 0.5, "or": ["record low", "all-time low", "lifetime low", "historic low", "fresh low"]},
+      "daily": true,
+      "a": {"means": "rupee falls", "gold": "up", "nifty": "down_small"},
+      "b": {"means": "rupee rises", "gold": "down", "nifty": "up_small"},
+      "words": ["rupee"],
+      "with": ["paise", "%", "per cent", "record low", "all-time low", "lifetime low", "historic low", "fresh low", "plunge*", "crash*", "surge*", "slump*", "tumble*"]
+    },
+    {
+      "id": "gold_duty",
+      "name": {"en": "Tax on gold imports", "mr": "सोन्यावरचा आयात कर"},
+      "only_if": "the government changes it",
+      "a": {"means": "higher", "gold": "up"},
+      "b": {"means": "lower", "gold": "down"},
+      "words": ["gold"],
+      "with": ["import duty", "customs duty", "import tax", "duty"]
+    },
+    {
+      "id": "fii",
+      "name": {"en": "Foreign investors", "mr": "परदेशी गुंतवणूकदार"},
+      "only_if": "₹5,000 crore or more in a day",
+      "min": {"unit": "crore", "value": 5000},
+      "daily": true,
+      "a": {"means": "sell", "nifty": "down"},
+      "b": {"means": "buy", "nifty": "up"},
+      "words": ["fii*", "fpi*", "foreign investor*", "foreign fund*", "foreign portfolio"],
+      "with": ["crore", "cr"]
+    },
+    {
+      "id": "us_market",
+      "name": {"en": "US share market", "mr": "अमेरिकेचा शेअर बाजार"},
+      "only_if": "S&P 500 or Nasdaq 2% or more in a day",
+      "min": {"unit": "percent", "value": 2},
+      "daily": true,
+      "a": {"means": "falls", "nifty": "down"},
+      "b": {"means": "rises", "nifty": "up"},
+      "words": ["nasdaq", "s&p 500", "s&p", "wall street", "us stocks", "dow"],
+      "with": ["%", "per cent", "percent", "crash*", "plunge*", "tumble*", "soar*", "surge*", "slump*", "sell-off", "selloff", "rout"]
+    },
+    {
+      "id": "big_company",
+      "name": {"en": "A very big Indian company", "mr": "भारतातील खूप मोठी कंपनी"},
+      "only_if": "one of the 10 biggest Nifty companies, with a result far from the expected one or a shock",
+      "a": {"means": "bad", "nifty": "down_small"},
+      "b": {"means": "good", "nifty": "up_small"},
+      "words": ["@biggest"],
+      "with": ["profit", "results", "q1", "q2", "q3", "q4", "loss", "fraud", "raid", "resign*", "probe", "ban*", "crash*", "plunge*", "surge*", "penalty"]
+    },
+    {
+      "id": "rules",
+      "name": {"en": "New market or tax rule", "mr": "बाजाराचा किंवा कराचा नवा नियम"},
+      "only_if": "SEBI or the government decides it for all investors",
+      "a": {"means": "bad for investors", "nifty": "down"},
+      "b": {"means": "good for investors", "nifty": "up"},
+      "words": ["sebi", "stt", "ltcg", "stcg", "capital gains tax", "securities transaction tax", "dividend tax", "margin for", "f&o", "options trading", "index options"],
+      "with": ["rule*", "norm*", "margin*", "ban*", "tax*", "raises", "raise*", "cut*", "framework", "approve*", "option*", "f&o", "investor*", "expiry", "scrap*", "hike*"]
+    },
+    {
+      "id": "trade",
+      "name": {"en": "Import tax between countries", "mr": "देशांमधला आयात कर"},
+      "only_if": "a big country decides it, and India or world trade is hit",
+      "a": {"means": "worse", "gold": "up", "nifty": "down"},
+      "b": {"means": "better", "gold": "down", "nifty": "up"},
+      "words": ["tariff*", "trade deal", "trade war", "import tax*", "import duties", "trade pact", "trade agreement"]
+    },
+    {
+      "id": "shock",
+      "name": {"en": "Big money crisis", "mr": "मोठे आर्थिक संकट"},
+      "only_if": "a big bank or a country cannot pay",
+      "a": {"means": "starts", "gold": "up", "nifty": "down"},
+      "b": {"means": "solved", "gold": "down", "nifty": "up"},
+      "words": ["bank*", "country", "sovereign", "lender*", "debt", "nbfc*", "imf"],
+      "with": ["collapse*", "default*", "bailout", "bank run", "insolven*", "bankrupt*", "moratorium", "fails", "failure", "rescue*"]
+    },
+    {
+      "id": "market_move",
+      "name": {"en": "Nifty or gold moved a lot", "mr": "निफ्टी किंवा सोन्यात मोठा बदल"},
+      "only_if": "Nifty 1.5% or more, gold 2% or more in a day; say what happened and why, no forecast",
+      "min": {"unit": "percent", "value": 1.5},
+      "daily": true,
+      "no_effect": true,
+      "a": {"means": "moved down"},
+      "b": {"means": "moved up"},
+      "words": ["nifty", "sensex", "gold"],
+      "with": ["%", "per cent", "percent", "crash*", "plunge*", "tumble*", "soar*", "surge*", "slump*", "bloodbath", "lower circuit", "record high"]
+    },
+    {
+      "id": "share_move",
+      "name": {"en": "One share moved a lot", "mr": "एका शेअरमध्ये मोठा बदल"},
+      "only_if": "one Indian share moved 10% or more in a day, or 5% or more for a Nifty 50 share",
+      "min": {"unit": "percent", "value": 5},
+      "a": {"means": "the share fell", "nifty": "down_small"},
+      "b": {"means": "the share rose", "nifty": "up_small"},
+      "words": ["share*", "stock", "scrip"],
+      "with": ["%", "per cent", "percent", "lower circuit", "upper circuit"]
+    }
+  ]
+}

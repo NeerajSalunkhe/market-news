@@ -1,0 +1,56 @@
+{
+  "about": "Start dates, checked on official pages on 1 January 2027. Each time stands in its own time zone. The program reads new dates itself once a week.",
+  "us_jobs": {
+    "time": "08:30",
+    "tz": "America/New_York",
+    "per_year": 12,
+    "source": {"name": "BLS", "url": "https://www.bls.gov/news.release/empsit.toc.htm"},
+    "last": {"month": -6000},
+    "dates": ["2027-01-08", "2027-02-05", "2027-03-05", "2027-04-02", "2027-05-07", "2027-06-04", "2027-07-02", "2027-08-06", "2027-09-03", "2027-10-08", "2027-11-05", "2027-12-03"]
+  },
+  "us_cpi": {
+    "time": "08:30",
+    "tz": "America/New_York",
+    "per_year": 12,
+    "source": {"name": "BLS", "url": "https://www.bls.gov/news.release/cpi.toc.htm"},
+    "last": { "year": 3.7, "month": -0.1 },
+    "dates": ["2027-01-13", "2027-02-11", "2027-03-10", "2027-04-13", "2027-05-12", "2027-06-10", "2027-07-14", "2027-08-11", "2027-09-14", "2027-10-14", "2027-11-10", "2027-12-10"]
+  },
+  "fed": {
+    "time": "14:00",
+    "tz": "America/New_York",
+    "per_year": 8,
+    "source": {"name": "Federal Reserve", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},
+    "last": {"rate": 4.25, "page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"},
+    "dates": ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-10-27", "2027-11-17"]
+  },
+  "rbi": {
+    "time": "10:00",
+    "tz": "Asia/Kolkata",
+    "per_year": 6,
+    "source": {"name": "RBI", "url": "https://www.rbi.org.in/press-releases"},
+    "last": {"rate": 6.0, "page": "https://www.rbi.org.in/press-releases/monetary-policy-statement-2026-27-resolution-monetary-policy-committee-december-2-4-2026-64116"},
+    "next_list": "2027-03-31",
+    "dates": ["2027-02-05"]
+  },
+  "in_cpi": {
+    "time": "16:00",
+    "tz": "Asia/Kolkata",
+    "per_year": 12,
+    "source": {"name": "MoSPI", "url": "https://www.mospi.gov.in/release-calendar"},
+    "last": {"year": 6.17},
+    "next_list": "2027-04-10",
+    "dates": ["2027-01-12", "2027-02-12", "2027-03-12"]
+  },
+  "in_gdp": {
+    "time": "16:00",
+    "tz": "Asia/Kolkata",
+    "per_year": 4,
+    "source": {"name": "MoSPI", "url": "https://www.mospi.gov.in/release-calendar"},
+    "last": {"year": 7.7, "quarter": 7.9},
+    "next_list": "2027-04-10",
+    "dates": ["2027-01-07", "2027-02-26"],
+    "kinds": {"2027-01-07": "year"}
+  },
+  "budget": {"time": "11:00", "tz": "Asia/Kolkata", "per_year": 1, "source": {"name": "Government of India", "url": "https://www.indiabudget.gov.in/"}, "last": {}, "next_list": "2028-01-15", "dates": ["2027-02-01"]}
+}

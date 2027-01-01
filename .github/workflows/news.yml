@@ -1,0 +1,35 @@
+name: news
+on:
+  workflow_dispatch:            # cron-job.org starts it every 15 minutes
+    inputs:
+      test:
+        description: "Only test keys and sources, publish nothing"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "37 * * * *"        # backup: once an hour, not at minute 0
+concurrency:
+  group: news                   # only one run at a time
+  cancel-in-progress: false
+permissions:
+  contents: write               # the branch data
+  pages: write                  # starts GitHub Pages
+  actions: read                 # looks if this workflow is on
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet --disable-pip-version-check pypdf==6.21.4
+      - run: python run.py ${{ inputs.test && '--test' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_IDS }}
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}

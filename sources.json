@@ -1,0 +1,34 @@
+{
+  "about": "Name and link of every source. 'kind': rss, or a page that the program knows how to read (pib, rbi). 'official': true = one source is enough.",
+  "feeds": [
+    { "name": "RBI", "url": "https://www.rbi.org.in/press-releases", "kind": "rbi", "official": true },
+    { "name": "SEBI", "url": "https://www.sebi.gov.in/sebirss.xml", "kind": "rss", "official": true },
+    { "name": "PIB", "url": "https://www.pib.gov.in/allRel.aspx?reg=3&lang=1", "kind": "pib", "official": true },
+    { "name": "Federal Reserve", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "kind": "rss", "official": true },
+    { "name": "Economic Times", "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", "kind": "rss" },
+    { "name": "Economic Times economy", "url": "https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms", "kind": "rss" },
+    { "name": "BusinessLine", "url": "https://www.thehindubusinessline.com/feeder/default.rss", "kind": "rss" },
+    { "name": "BusinessLine commodities", "url": "https://www.thehindubusinessline.com/markets/commodities/feeder/default.rss", "kind": "rss" },
+    { "name": "Mint markets", "url": "https://www.livemint.com/rss/markets", "kind": "rss" },
+    { "name": "Mint economy", "url": "https://www.livemint.com/rss/economy", "kind": "rss" },
+    { "name": "The Hindu", "url": "https://www.thehindu.com/business/feeder/default.rss", "kind": "rss" },
+    { "name": "Pulse", "url": "https://pulse.zerodha.com/feed.xml", "kind": "rss" },
+    { "name": "BBC world", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "kind": "rss" },
+    { "name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "kind": "rss" }
+  ],
+  "sites": {
+    "economictimes.indiatimes.com": "Economic Times", "thehindubusinessline.com": "BusinessLine", "livemint.com": "Mint", "thehindu.com": "The Hindu", "business-standard.com": "Business Standard",
+    "moneycontrol.com": "Moneycontrol", "bbc.com": "BBC", "bbc.co.uk": "BBC", "aljazeera.com": "Al Jazeera", "financialexpress.com": "Financial Express", "ndtvprofit.com": "NDTV Profit", "cnbctv18.com": "CNBC-TV18",
+    "rbi.org.in": "RBI", "sebi.gov.in": "SEBI", "pib.gov.in": "PIB", "federalreserve.gov": "Federal Reserve", "reuters.com": "Reuters", "bloomberg.com": "Bloomberg", "zeebiz.com": "Zee Business", "news18.com": "News18"
+  },
+  "pages": {
+    "bls_api": "https://api.bls.gov/publicAPI/v2/timeseries/data/", "bls_api_no_key": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+    "bls_jobs_dates": "https://www.bls.gov/schedule/news_release/empsit.htm", "bls_cpi_dates": "https://www.bls.gov/schedule/news_release/cpi.htm",
+    "us_dates": "https://www.newyorkfed.org/research/calendars/i-{mon}{yy}.html",
+    "fed_dates": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "fed_feed": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+    "rbi_list": "https://www.rbi.org.in/press-releases", "rbi_home": "https://www.rbi.org.in/",
+    "pib_list": "https://www.pib.gov.in/allRel.aspx?reg=3&lang=1", "pib_page": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=",
+    "mospi_list": "https://www.mospi.gov.in/api/release-calender/fetch-all-release-calender-Web", "mospi_calendar": "https://www.mospi.gov.in/api/documents/get-latest-release-calender", "mospi_site": "https://www.mospi.gov.in/",
+    "nse_file": "https://nsearchives.nseindia.com/archives/equities/bhavcopy/pr/PR{ddmmyy}.zip", "nse_names": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+  }
+}

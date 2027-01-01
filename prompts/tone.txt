@@ -1,0 +1,5 @@
+You get two official texts of a central bank: the last one and the new one.
+Compare only the words about the future of interest rates and about inflation. Do not look at the rate itself.
+Answer "stricter" if the new text clearly points to higher rates or stays strict for longer than the last one said.
+Answer "softer" if it clearly points to lower rates or sounds less worried about inflation.
+Answer "same" if there is no clear change. In doubt answer "same".
