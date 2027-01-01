@@ -268,6 +268,9 @@ def series(net, sources, ids, secret):
         body["registrationkey"] = secret
     a = json.loads(net.text(p["bls_api"] if secret else p["bls_api_no_key"], data=body))
     if a.get("status") != "REQUEST_SUCCEEDED":
+        if secret:  # the key has run out: without a key it still works, only less often
+            log("BLS does not accept the key, reading without it")
+            return series(net, sources, ids, "")
         raise ValueError("BLS says no")
     out = {}
     for s in a["Results"]["series"]:

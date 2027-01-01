@@ -636,6 +636,13 @@ net.brain = turned
 b.run()
 ok("Gemini gives the wrong side: corrected from the headline", [c["side"] for c in b.state["cards"]] == ["a"], [c["side"] for c in b.state["cards"]])
 
+class OldKey:
+    asked = []
+    def text(self, url, data=None, **k):
+        self.asked.append("registrationkey" in data)
+        return json.dumps({"status": "REQUEST_NOT_PROCESSED"} if "registrationkey" in data else {"status": "REQUEST_SUCCEEDED", "Results": {"series": [{"seriesID": "X", "data": [{"year": "2026", "period": "M11", "value": "3.7"}]}]}})
+ok("BLS key has run out: read without it", events.series(OldKey(), util.load("sources.json"), ["X"], "old") == {"X": {(2026, 11): 3.7}} and OldKey.asked == [True, False])
+
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile
 from bot import store

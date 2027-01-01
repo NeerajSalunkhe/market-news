@@ -21,7 +21,7 @@
   "wait_after_event_minutes": 45,
   "remind_before_event_minutes": 30,
   "source_problem_hours": 3,
-  "keys_end": {},
+  "keys_end": {"BLS_API_KEY": "2028-01-01"},
   "market_holidays": ["2027-01-26", "2027-03-10", "2027-03-22", "2027-03-26", "2027-04-14", "2027-04-15", "2027-04-19", "2027-05-17", "2027-06-16", "2027-10-29"],
   "short_names": {
     "ADANIENT": "Adani Enterprises",
