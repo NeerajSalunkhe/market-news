@@ -147,10 +147,10 @@ ok("one request for all", len(net.asked) == 1)
 ok("2 sites on each card", all(len(c["sources"]) == 2 for c in n["news"]))
 fx = {c["id"].rsplit("-", 4)[0]: [(m["dir"], m["text"]["en"]) for m in c["cases"][0]["moves"]] for c in n["news"]}
 ok("effects from the table", fx["crude"] == [("up", "Gold may rise a little"), ("down", "Nifty may fall")] and fx["war"] == [("down", "Gold may fall"), ("up", "Nifty may rise")] and fx["rbi"] == [("flat", "Little effect on gold"), ("down", "Nifty may fall")] and fx["gold_duty"] == [("up", "Gold may rise"), ("flat", "Little effect on Nifty")], fx)
-ok("level 3 goes to Telegram, both people", len(net.sent) == 14 and {x[0] for x in net.sent} == {"111", "222"}, len(net.sent))
+ok("level 3 goes to Telegram, not to the owner", len(net.sent) == 7 and {x[0] for x in net.sent} == {"222"}, len(net.sent))
 net.t += timedelta(minutes=15)
 n2 = b.run()
-ok("next run: nothing new, no request, no message", len(net.asked) == 1 and len(net.sent) == 14 and [c["id"] for c in n2["news"]] == [c["id"] for c in n["news"]])
+ok("next run: nothing new, no request, no message", len(net.asked) == 1 and len(net.sent) == 7 and [c["id"] for c in n2["news"]] == [c["id"] for c in n["news"]])
 for c in n["news"]:
     for l in c["lines"] + [c["title"]]:
         ok("no sentence copied from a headline", not any(l["en"].lower().strip(".") == h.lower() for h in run.MUST))
@@ -338,7 +338,7 @@ c = n["news"][0]
 ok("surprise up", c["id"] == "us_jobs-2027-01-08" and c["title"]["en"] == "Many new jobs in the US" and c["lines"][0]["en"] == "2,50,000 new jobs came in the US. 1,50,000 were expected.", c)
 ok("surprise up: one clear effect", [m["dir"] for m in c["cases"][0]["moves"]] == ["down", "down"] and c["cases"][0]["label"] is None and len(c["cases"]) == 1)
 ok("the card is no longer under coming", all(x["id"] != c["id"] for x in n["coming"]))
-ok("result goes to Telegram once", len([t for _, t in net.sent if t.startswith("Many new jobs")]) == 2)
+ok("result goes to Telegram once", len([t for _, t in net.sent if t.startswith("Many new jobs")]) == 1)
 ok("last number is remembered", b.state["last"]["us_jobs"]["month"] == 250000)
 c = jobs(40, 150000)[4]["news"][0]
 ok("surprise down", c["title"]["en"] == "Few new jobs in the US" and [m["dir"] for m in c["cases"][0]["moves"]] == ["up", "up"])
@@ -681,13 +681,18 @@ def post(ids, bad=()):
     t.once("card-1", "News")
     t.problem("x", "Broken")
     return p.out
-ok("channel: news for all, problems only for the owner", post("111,@news_x") == [("111", "News"), ("@news_x", "News"), ("111", "⚠ Broken")], post("111,@news_x"))
-ok("the same if the channel stands first, or has a number", post("@news_x, 111") == [("@news_x", "News"), ("111", "News"), ("111", "⚠ Broken")] and post("-100777 111") == [("-100777", "News"), ("111", "News"), ("111", "⚠ Broken")])
+ok("channel: news only there, problems only for the owner", post("111,@news_x") == [("@news_x", "News"), ("111", "⚠ Broken")], post("111,@news_x"))
+ok("no channel yet: the owner gets both", post("111") == [("111", "News"), ("111", "⚠ Broken")])
+ok("the same if the channel stands first, or has a number", post("@news_x, 111") == [("@news_x", "News"), ("111", "⚠ Broken")] and post("-100777 111") == [("-100777", "News"), ("111", "⚠ Broken")])
 ok("a friend gets no problems", [i for i, t in post("111,222") if t.startswith("⚠")] == ["111"])
 ok("only a channel: it gets no problems", post("@news_x") == [("@news_x", "News")])
 x = post("111,@news_x,222", bad=("@news_x",))
-ok("channel does not work: the others get the news, the owner a hint", [i for i, _ in x] == ["111", "111", "222", "111"] and "chat 2 of TELEGRAM_CHAT_IDS" in x[1][1] and "administrator" in x[1][1] and not any("telegram-test" in t or "news_x" in t for _, t in x), x)
+ok("channel does not work: the others get the news, the owner a hint", [i for i, _ in x] == ["111", "222", "111"] and "chat 2 of TELEGRAM_CHAT_IDS" in x[0][1] and "administrator" in x[0][1] and not any("telegram-test" in t or "news_x" in t for _, t in x), x)
 ok("owner blocked the bot: the channel still gets the news, no endless messages", post("111,@news_x", bad=("111",)) == [("@news_x", "News")])
+
+x = post("111,@news_x", bad=("@news_x",))
+ok("only the channel, and it does not work: hint and the news go to the owner", [i for i, _ in x] == ["111"] * 3 and "administrator" in x[0][1] and x[1][1] == "News", x)
+ok("nobody can be reached: no endless messages", post("111,@news_x", bad=("111", "@news_x")) == [])
 
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile

@@ -38,7 +38,7 @@ def test(net, store=None):
         log("NSE file:", len(net.get(bot.sources["pages"]["nse_file"].format(ddmmyy="311226"), timeout=60)), "bytes")
     except Exception as e:
         log("NSE file does not work from here:", why(e))
-    bot.tg.send("Test: your news program can write to you.")
+    bot.tg.send("Test: your news program can write to you.", bot.tg.ids)
     if bot.secrets["GEMINI_API_KEY"]:
         if not bot.headlines(now, look=[example(t, now) for t in NOT + MUST], example=True):
             return log("GEMINI gave no answer. Look at the lines above.")
