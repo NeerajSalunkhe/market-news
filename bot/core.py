@@ -228,7 +228,7 @@ class Bot:
     def take(self, s, qs, now):
         """A good story: a new card, or an update of an old one."""
         rule, r, cs = s["rule"], self.by[s["rule"]], self.state["cards"]
-        clean = lambda x: words.tidy(x.strip())
+        clean = lambda x: words.tidy(words.plain_words(x.strip()))
         lines = [{"en": clean(s["what_en"]), "mr": clean(s["what_mr"])}, {"en": clean(s["why_en"]), "mr": clean(s["why_mr"])}]
         title = {"en": clean(s["title_en"]).rstrip("."), "mr": clean(s["title_mr"]).rstrip(".")}
         day = now.astimezone(IST).date().isoformat()

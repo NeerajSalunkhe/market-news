@@ -588,6 +588,12 @@ ok("test mode: 7 shown, 8 left out, every key named, no key printed", t.count(" 
 
 ok("test mode asks the normal question, not the one of the evening", "NEW HEADLINES" in net.asked[-1]["contents"][0]["parts"][0]["text"] and "LEFT OUT" not in net.asked[-1]["contents"][0]["parts"][0]["text"])
 
+for x, y in (("आरबीआयने अचानक कर्जाचा व्याजदर 50 बेसिस पॉइंट्सने वाढवला.", "RBI ने अचानक कर्जाचा व्याजदर 0.5% वाढवला."), ("RBI raised repo rate by 50 basis points.", "RBI raised repo rate by 0.5%."), ("सेबीचे नवीन नियम", "SEBI चे नवीन नियम"),
+             ("तेल 7 टक्क्यांनी वाढले.", "तेल 7% वाढले."), ("fell 3.4 percent in a day", "fell 3.4% in a day"), ("व्याजदर 25 बेसिस पॉईंटने कमी", "व्याजदर 0.25% कमी"), ("percentage and सेबीज", "percentage and सेबीज")):
+    ok("plain words: " + y, words.plain_words(x) == y, words.plain_words(x))
+
+ok("0.5% for 50 basis points is not invented, 0.7% is", not words.invented("RBI ने व्याजदर 0.5% वाढवला", "RBI raises repo rate by 50 basis points") and words.invented("RBI ने व्याजदर 0.7% वाढवला", "RBI raises repo rate by 50 basis points"))
+
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile
 from bot import store

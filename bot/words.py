@@ -88,12 +88,25 @@ def enough(rule, text, nifty_share=False, limits=None):
 
 def invented(text, allowed):
     """Numbers in a text of Gemini that do not stand in the headlines."""
+    allowed += " " + plain_words(allowed)  # 50 basis points may also be written as 0.5%
     clean = re.sub(r"(?i)nifty 50|s&p 500|निफ्टी 50", " ", text)
     known = numbers(allowed)
     return [min(f) for f in forms(clean) if not (f & known) and not f & {2026.0, 2027.0, 2028.0}]
 
 
 HINDI = re.compile(r"(^|\s)(है|हैं|में|और|नहीं|क्या|लेकिन|गया|गई|करने|यह|वह|से|को)(?=[\s.,?!]|$)")
+
+
+ENDING = r"(ने|नी|चा|ची|चे|च्या|ला|कडे|कडून|साठी|मध्ये)?(?![\u0900-\u097F])"
+POINTS = r"(?:basis points?|bps|बेसिस\s+प[ॉा]ई?इ?ं?ट[\u0900-\u097F]*)"
+
+
+def plain_words(x):
+    """RBI, SEBI and % are written the same way on every card. 50 basis points = 0.5%."""
+    for mr, en in (("आरबीआय", "RBI"), ("सेबी", "SEBI"), ("एनएसई", "NSE"), ("जीडीपी", "GDP")):
+        x = re.sub(mr + ENDING, lambda m: en + (" " + m[1] if m[1] else ""), x)
+    x = re.sub(r"(\d+(?:\.\d+)?)[\s-]*" + POINTS, lambda m: f"{float(m[1]) / 100:g}%", x, flags=re.I)
+    return re.sub(r"(\d)\s*(?:per\s?cent|percent|टक्क्यांनी|टक्क्यांवर|टक्क्यांची|टक्क्यांचा|टक्क्यांचे|टक्क्यांनीच|टक्के)(?![\u0900-\u097Fa-z])", r"\1%", x, flags=re.I)
 
 
 def tidy(text):
