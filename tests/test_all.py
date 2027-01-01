@@ -586,6 +586,8 @@ run.log = lambda *a: None
 t = "\n".join(lines)
 ok("test mode: 7 shown, 8 left out, every key named, no key printed", t.count("  shown  ") == 7 and t.count("  left out") == 8 and "MISSING" not in t.replace("HEALTHCHECK_URL is MISSING", "") and "AIza" not in t and "November 2026: -6000" in t, t[:900])
 
+ok("test mode asks the normal question, not the one of the evening", "NEW HEADLINES" in net.asked[-1]["contents"][0]["parts"][0]["text"] and "LEFT OUT" not in net.asked[-1]["contents"][0]["parts"][0]["text"])
+
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile
 from bot import store

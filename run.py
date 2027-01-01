@@ -40,7 +40,8 @@ def test(net):
         log("NSE file does not work from here:", why(e))
     bot.tg.send("Test: your news program can write to you.")
     if bot.secrets["GEMINI_API_KEY"]:
-        bot.headlines(now, look=[example(t, now) for t in NOT + MUST])
+        if not bot.headlines(now, look=[example(t, now) for t in NOT + MUST], example=True):
+            return log("GEMINI gave no answer. Look at the lines above.")
         got = {h for c in bot.state["cards"] for h in c["heads"]}
         log(f"GEMINI: {len(bot.state['cards'])} cards, 7 are right.")
         for t in MUST:

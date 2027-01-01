@@ -134,7 +134,7 @@ class Bot:
             t.append(f"{n} | {at(q['when']).astimezone(IST).strftime('%d %b %H:%M')} | {names} | {q['title']}" + (f" — {q['text']}" if q["text"] and q["text"].lower() not in q["title"].lower() else ""))
         return "\n".join(t)
 
-    def headlines(self, now, look=None):
+    def headlines(self, now, look=None, example=False):
         """Step 4 and 5: all new headlines in one request, then cards."""
         qs = look if look is not None else self.state["queue"]
         if not qs:
@@ -143,10 +143,11 @@ class Bot:
         if look is None and not self.gem.due(now, self.set["market_holidays"]):
             return False
         gs = self.groups(qs)[-80:]
-        note = "LEFT OUT TODAY. Choose only a story that was clearly left out by mistake (number | time in India | sites | headline):" if look is not None else ""
+        note = "LEFT OUT TODAY. Choose only a story that was clearly left out by mistake (number | time in India | sites | headline):" if look is not None and not example else ""
         a = self.gem.ask(prompt("headlines.txt") + "\n\n" + prompt("headlines_more.txt"), self.question(gs, now, note), HEADLINES, important=important)
         if not isinstance(a, dict) or not isinstance(a.get("stories"), list):
             return False  # nothing is lost: the headlines stay in the queue
+        log("Gemini chose", len(a["stories"]), "stories from", len(gs), "headlines")
         if look is None:
             self.state["gemini"]["last_headlines"] = iso(now)
         used, failed, again = set(), {}, False
