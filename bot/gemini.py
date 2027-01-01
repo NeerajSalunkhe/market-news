@@ -70,6 +70,8 @@ class Gemini:
             model = models[min(self.state.get("model", 0), len(models) - 1)]
             plain = form == 2  # last way: the form of the answer stands in the text
             conf = {} if plain else {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}} if form == 0 else {"responseMimeType": "application/json", "responseJsonSchema": schema}
+            if self.set.get("thinking") and not plain:  # the small model makes spelling mistakes in Marathi without it
+                conf["thinkingConfig"] = {"thinkingLevel": self.set["thinking"]}
             body = {"systemInstruction": {"parts": [{"text": system + ("\n\nAnswer only with JSON in exactly this form, without any other text:\n" + json.dumps(schema) if plain else "")}]}, "contents": [{"role": "user", "parts": [{"text": text}]}], "generationConfig": conf}
             if links:
                 body["tools"] = [{"urlContext": {}}]
@@ -78,7 +80,7 @@ class Gemini:
                 self.state["share"] += 1
             self.state["last"] = self.net.now().isoformat()
             try:
-                a = json.loads(self.net.text(URL.format(m=model), data=body, headers={"x-goog-api-key": self.secret}, timeout=90))
+                a = json.loads(self.net.text(URL.format(m=model), data=body, headers={"x-goog-api-key": self.secret}, timeout=150))
                 c = a["candidates"][0]
                 t = "".join(p.get("text", "") for p in c["content"]["parts"] if not p.get("thought"))
                 return json.loads(re.sub(r"^```(json)?|```$", "", t.strip()).strip())

@@ -9,7 +9,8 @@ More exact:
 - Go through the headlines one by one. Two opposite stories are two entries, also on the same day: oil up after an attack, and oil down after a ceasefire.
 - Write RBI, SEBI, GDP and % in this form, also in Marathi. Never write "basis points" or "percent".
 - Good Marathi is short and spoken, with one idea in a sentence. Only the style counts here, not the content:
-  good: कच्चे तेल एका दिवसात 7% महागले. not good: कच्च्या तेलाच्या किमतींमध्ये 7 टक्क्यांची वाढ नोंदवली गेली.
+  good: कच्चे तेल 7% महागले. not good: कच्च्या तेलाच्या किमतींमध्ये 7 टक्क्यांची वाढ नोंदवली गेली.
   good: भारत बहुतेक तेल बाहेरून घेतो, म्हणून इथला खर्च वाढतो. not good: यामुळे भारताच्या आयात खर्चावर विपरीत परिणाम होऊ शकतो.
   good: कर्ज महाग होते. मग लोक कमी खर्च करतात. not good: कठोर धोरणामुळे तरलता कमी होते.
-- At the end read every Marathi text once more, letter by letter, and correct the spelling.
+- A word for time, like "in one day", only if the headline says it.
+- At the end read every Marathi text once more, word by word. Is every word a real Marathi word with the right meaning, not Hindi, and spelled right? Correct it.
