@@ -18,6 +18,29 @@ def has(text, words):
     return any(pattern(w).search(text) for w in words)
 
 
+def first(text, words):
+    """Where the first of the words stands, or None."""
+    return min((m.start() for m in (pattern(w).search(text) for w in words) if m), default=None)
+
+
+def side(rule, title, rules):
+    """The side of a story, read from the words of its headline: (side or None, are there words for both sides?)."""
+    c = rule.get("side_words")
+    if not c:
+        return None, False
+    lists = {x: rules[c[x]] if isinstance(c[x], str) else c[x] for x in "ab"}
+    text = re.sub(r"[‘’]", "'", title)
+    if "about" in c:  # "Oil jumps 7%": the first word of movement behind the thing
+        at = first(text, c["about"])
+        if at is None:
+            return None, False
+        text = text[at:]
+    a, b = first(text, lists["a"]), first(text, lists["b"])
+    if a is None and b is None:
+        return None, False
+    return ("a" if b is None or a is not None and a < b else "b"), a is not None and b is not None
+
+
 def rules_of(text, rules, biggest=()):
     """Which rows of the table a headline may belong to."""
     out = []

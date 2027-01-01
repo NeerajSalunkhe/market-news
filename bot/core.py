@@ -160,7 +160,7 @@ class Bot:
             try:
                 s.update({f: words.marathi(s[f]) for f in ("title_mr", "what_mr", "why_mr") if isinstance(s.get(f), str)})
                 ids = [n for n in dict.fromkeys(s["ids"]) if n not in used]
-                bad = self.wrong(s, gs, ids, now)
+                bad = self.right_side(s, [q["title"] for n in ids if isinstance(n, int) and 1 <= n <= len(gs) for q in gs[n - 1]["q"]]) or self.wrong(s, gs, ids, now)
             except Exception as e:
                 ids, bad = [], "answer not readable: " + why(e)
             if bad:
@@ -199,6 +199,26 @@ class Bot:
         ss = a.get("stories") if isinstance(a, dict) else None
         return sum(not re.search(r"[\u0900-\u097F]", str(s.get(f, ""))) for s in ss if isinstance(s, dict) for f in ("title_mr", "what_mr", "why_mr")
                    if not (f == "title_mr" and s.get("rule") == "share_move")) if isinstance(ss, list) else 0
+
+    def right_side(self, s, titles):
+        """Gemini sometimes mixes up the two sides. A clear headline decides: a wrong arrow is worse than no card."""
+        r = self.by.get(s["rule"])
+        found = [words.side(r, t, self.rules) for t in titles] if r else []
+        sure = {x for x, both in found if x and not both} or {x for x, _ in found if x}
+        if len(sure) == 1:
+            x, mixed = next(iter(sure)), not any(y and not both for y, both in found)
+            if x != s["side"]:
+                if mixed:  # words for up and down in one headline, and Gemini reads it the other way
+                    return "direction not clear"
+                log("side corrected:", s["rule"], s["side"], "->", x, "|", titles[0][:80])
+                s["side"] = x
+        elif len(sure) == 2:
+            votes = [x for x, both in found if x and not both] or [x for x, _ in found if x]
+            if votes.count(s["side"]) * 2 <= len(votes):
+                return "headlines say both directions"
+        elif s["rule"] in ("share_move", "crude", "rupee", "us_market", "market_move") and s["side"] == "unclear":
+            return "direction not clear"
+        return None
 
     def wrong(self, s, gs, ids, now):
         """Step 7 for one story. A text with "!" in front is a final no, without it Gemini is asked once more."""

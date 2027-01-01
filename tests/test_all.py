@@ -618,6 +618,24 @@ for page, n in (("<div>No Release Found</div>", 0), ("<html>something else</html
     feeds.read_all(One, {"feeds": [{"name": "PIB", "url": "x", "kind": "pib", "official": True}]}, st, ist("2027-01-02T00:05"))
     ok("PIB after midnight: " + ("empty is fine" if not n else "a strange page is a problem"), ("fails_since" in st["sources"]["PIB"]) == bool(n), st)
 
+# the direction comes from the headline, not only from Gemini
+R = util.load("rules.json"); by = {r["id"]: r for r in R["rules"]}
+for rid, t, want in (("share_move", "Adroit Industries shares surge over 12%, snap 2-day losing streak; how far is the stock from its IPO price?", ("b", False)), ("share_move", "49,800% rally in 3 years! This small-cap power stock hits 20% upper circuit today", ("b", False)),
+                     ("share_move", "Cupid shares crash 20% to lower circuit", ("a", False)), ("share_move", "Pharma stock rebounds 18% after 10% crash", ("b", True)), ("crude", "Oil jumps 7% after attack on tankers", ("a", False)), ("crude", "Ceasefire signed, oil falls 6%", ("b", False)),
+                     ("crude", "Rupee falls as oil surges 5%", ("a", False)), ("rupee", "Rupee falls 90 paise as oil surges 5%", ("a", True)), ("us_market", "Nasdaq falls 3.4%", ("a", False)), ("us_market", "Wall Street soars 3% on trade deal", ("b", False)), ("rbi", "RBI raises repo rate by 50 basis points in a surprise move", ("a", False)),
+                     ("fed", "Fed cuts rates by 25 bps", ("b", False)), ("gold_duty", "Government raises import duty on gold", ("a", False)), ("fii", "Foreign investors sell shares worth ₹8,200 crore in one day", ("a", False)), ("market_move", "Sensex, Nifty crash 3% in biggest fall of the year", ("a", False)), ("war", "Ceasefire signed", (None, False))):
+    ok("side of: " + t[:50], words.side(by[rid], t, R) == want, words.side(by[rid], t, R))
+net, b = make(ist("2026-12-16T11:00"))
+put_all(net, [H])
+def turned(q):
+    a = reader(q)
+    for x in a["stories"]:
+        x["side"] = "b"
+    return a
+net.brain = turned
+b.run()
+ok("Gemini gives the wrong side: corrected from the headline", [c["side"] for c in b.state["cards"]] == ["a"], [c["side"] for c in b.state["cards"]])
+
 # ---------- 12. saving on GitHub, played with a local project ----------
 import shutil, subprocess, tempfile
 from bot import store

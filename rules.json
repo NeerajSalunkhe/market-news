@@ -66,6 +66,8 @@
     "nifty_up": {"en": "The Nifty rose {p}% today", "mr": "निफ्टी आज {p}% वाढला"},
     "nifty_line": {"en": "It went from {a} to {b} points.", "mr": "तो {a} वरून {b} वर गेला."}
   },
+  "up": ["rise*", "rose", "rising", "jump*", "surge*", "surging", "soar*", "rall*", "gain*", "climb*", "spike*", "zoom*", "rebound*", "recover*", "strengthen*", "up", "higher", "upper circuit"],
+  "down": ["fall*", "fell", "drop*", "crash*", "tumbl*", "plung*", "slump*", "sink*", "sank", "slid*", "slip*", "plummet*", "declin*", "crack*", "weaken*", "tanked", "ease*", "down", "lower", "lower circuit"],
   "drop": [
     {
       "name": "share tips",
@@ -153,6 +155,7 @@
     },
     {
       "id": "fed",
+      "side_words": {"a": ["raise*", "hike*", "increase*"], "b": ["cut*", "lower*", "reduce*", "slash*"]},
       "name": {"en": "US interest rate (Fed)", "mr": "अमेरिकेचा व्याजदर (Fed)"},
       "only_if": "decision, or a clear change in its plan",
       "a": {"means": "higher or stricter", "gold": "down", "nifty": "down"},
@@ -184,6 +187,7 @@
     },
     {
       "id": "rbi",
+      "side_words": {"a": ["raise*", "hike*", "increase*"], "b": ["cut*", "lower*", "reduce*", "slash*"]},
       "name": {"en": "RBI interest rate", "mr": "RBI चा व्याजदर"},
       "only_if": "decision, or a surprise step",
       "a": {"means": "higher or stricter", "nifty": "down"},
@@ -296,6 +300,7 @@
     },
     {
       "id": "crude",
+      "side_words": {"about": ["oil", "crude", "brent"], "a": "up", "b": "down"},
       "name": {"en": "Crude oil", "mr": "कच्चे तेल"},
       "only_if": "4% or more in a day",
       "min": {"unit": "percent", "value": 4},
@@ -307,6 +312,7 @@
     },
     {
       "id": "rupee",
+      "side_words": {"about": ["rupee"], "a": "down", "b": "up"},
       "name": {"en": "Rupee against the dollar", "mr": "डॉलरच्या तुलनेत रुपया"},
       "only_if": "0.5% or more in a day, or a new record low",
       "min": {"unit": "rupee", "value": 0.5, "or": ["record low", "all-time low", "lifetime low", "historic low", "fresh low"]},
@@ -318,6 +324,7 @@
     },
     {
       "id": "gold_duty",
+      "side_words": {"a": ["raise*", "hike*", "increase*"], "b": ["cut*", "lower*", "reduce*", "slash*"]},
       "name": {"en": "Tax on gold imports", "mr": "सोन्यावरचा आयात कर"},
       "only_if": "the government changes it",
       "a": {"means": "higher", "gold": "up"},
@@ -327,6 +334,7 @@
     },
     {
       "id": "fii",
+      "side_words": {"a": ["sell*", "sold", "outflow*", "withdraw*", "pull*"], "b": ["buy*", "bought", "inflow*", "pour*"]},
       "name": {"en": "Foreign investors", "mr": "परदेशी गुंतवणूकदार"},
       "only_if": "₹5,000 crore or more in a day",
       "min": {"unit": "crore", "value": 5000},
@@ -338,6 +346,7 @@
     },
     {
       "id": "us_market",
+      "side_words": {"about": ["nasdaq", "dow", "s&p", "wall street", "us stock*", "us share*", "us market*"], "a": "down", "b": "up"},
       "name": {"en": "US share market", "mr": "अमेरिकेचा शेअर बाजार"},
       "only_if": "S&P 500 or Nasdaq 2% or more in a day",
       "min": {"unit": "percent", "value": 2},
@@ -384,6 +393,7 @@
     },
     {
       "id": "market_move",
+      "side_words": {"about": ["nifty", "sensex", "gold"], "a": "down", "b": "up"},
       "name": {"en": "Nifty or gold moved a lot", "mr": "निफ्टी किंवा सोन्यात मोठा बदल"},
       "only_if": "Nifty 1.5% or more, gold 2% or more in a day; say what happened and why, no forecast",
       "min": {"unit": "percent", "value": 1.5},
@@ -396,6 +406,7 @@
     },
     {
       "id": "share_move",
+      "side_words": {"a": "down", "b": "up"},
       "name": {"en": "One share moved a lot", "mr": "एका शेअरमध्ये मोठा बदल"},
       "only_if": "one Indian share moved 10% or more in a day, or 5% or more for a Nifty 50 share",
       "min": {"unit": "percent", "value": 5},

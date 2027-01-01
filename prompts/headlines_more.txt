@@ -1,6 +1,7 @@
 More exact:
 - level 3: can move the Nifty by 1% or more, or gold by 1.5% or more. level 2: smaller, but it clearly fits one row.
 - One story = one entry, also if its headlines fit two rows. Then take the row of the cause that matters most.
+- side: look at the table again for every story. share_move, us_market, market_move, rupee: a = it fell, b = it rose. crude: a = it rose, b = it fell.
 - side "unclear" only if the text does not say which side it is.
 - rule share_move: title_en and title_mr are only the name of the company, in English letters. No number in what. what_mr and why_mr are in Marathi like always: "शेअर खूप वाढला." Do not explain the word share.
 - rule market_move: why says the reason given in the text. No forecast.
