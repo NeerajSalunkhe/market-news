@@ -12,5 +12,6 @@ More exact:
   good: कच्चे तेल 7% महागले. not good: कच्च्या तेलाच्या किमतींमध्ये 7 टक्क्यांची वाढ नोंदवली गेली.
   good: भारत बहुतेक तेल बाहेरून घेतो, म्हणून इथला खर्च वाढतो. not good: यामुळे भारताच्या आयात खर्चावर विपरीत परिणाम होऊ शकतो.
   good: कर्ज महाग होते. मग लोक कमी खर्च करतात. not good: कठोर धोरणामुळे तरलता कमी होते.
+- A name only once: RBI, not "आरबीआय (RBI)". निफ्टी is masculine: निफ्टी घसरू शकतो, निफ्टी वाढू शकतो. Calm words, never "crash" or "panic".
 - A word for time, like "in one day", only if the headline says it.
 - At the end read every Marathi text once more, word by word. Is every word a real Marathi word with the right meaning, not Hindi, and spelled right? Correct it.

@@ -116,6 +116,7 @@ def plain_words(x):
     if re.search(r"[\u0900-\u097F]", x):
         x = re.sub(r"\bNifty\b(?! [A-Z])", "निफ्टी", x)
         x = re.sub(r"\bSensex\b", "सेन्सेक्स", x)
+    x = re.sub(r"(RBI|SEBI|NSE|GDP|निफ्टी|सेन्सेक्स)((?:\s(?:ने|नी|चा|ची|चे|च्या|ला))?)\s*\(\1\)", r"\1\2", x)  # "RBI (RBI)"
     x = re.sub(r"(\d+(?:\.\d+)?)[\s-]*" + POINTS, lambda m: f"{float(m[1]) / 100:g}%", x, flags=re.I)
     return re.sub(r"(\d)\s*(?:per\s?cent|percent|टक्क्यांनी|टक्क्यांवर|टक्क्यांची|टक्क्यांचा|टक्क्यांचे|टक्क्यांनीच|टक्के)(?![\u0900-\u097Fa-z])", r"\1%", x, flags=re.I)
 
