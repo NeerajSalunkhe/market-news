@@ -1,0 +1,667 @@
+{
+ "v": 1,
+ "updated": "2027-01-02T17:31:14+05:30",
+ "addresses": [
+  "https://neerajsalunkhe.github.io/market-news/news.json",
+  "https://raw.githubusercontent.com/NeerajSalunkhe/market-news/data/news.json"
+ ],
+ "labels": {
+  "page": {
+   "en": "Market news",
+   "mr": "बाजाराच्या बातम्या"
+  },
+  "coming": {
+   "en": "Coming up",
+   "mr": "पुढे येणाऱ्या बातम्या"
+  },
+  "today": {
+   "en": "Today",
+   "mr": "आज"
+  },
+  "yesterday": {
+   "en": "Yesterday",
+   "mr": "काल"
+  },
+  "none": {
+   "en": "No big news today.",
+   "mr": "आज मोठी बातमी नाही."
+  },
+  "late": {
+   "en": "News is coming late today.",
+   "mr": "आज बातम्या उशिरा येत आहेत."
+  },
+  "offline": {
+   "en": "No internet. These are the last saved news.",
+   "mr": "इंटरनेट नाही. या आधीच्या बातम्या आहेत."
+  },
+  "updated": {
+   "en": "Updated",
+   "mr": "शेवटचे अपडेट"
+  },
+  "source": {
+   "en": "Source",
+   "mr": "स्रोत"
+  }
+ },
+ "quiet": [
+  "22:00",
+  "07:00"
+ ],
+ "coming": [
+  {
+   "id": "in_gdp-2027-01-07",
+   "when": "2027-01-07T16:00:00+05:30",
+   "level": 3,
+   "title": {
+    "en": "🟠 Growth of India (GDP)",
+    "mr": "🟠 भारताची आर्थिक वाढ (GDP)"
+   },
+   "lines": [
+    {
+     "en": "GDP is the value of all goods and services made in India. The number shows how fast it grows.",
+     "mr": "GDP म्हणजे देशात तयार झालेला सगळा माल आणि सेवा. तो किती वेगाने वाढतो, हे यातून कळते."
+    },
+    {
+     "en": "Last time: 7.7%.",
+     "mr": "मागच्या वेळी: 7.7%."
+    }
+   ],
+   "cases": [
+    {
+     "label": {
+      "en": "Higher than last time",
+      "mr": "मागच्या वेळेपेक्षा जास्त"
+     },
+     "moves": [
+      {
+       "dir": "flat",
+       "text": {
+        "en": "Little effect on gold",
+        "mr": "सोन्यावर फार परिणाम नाही"
+       }
+      },
+      {
+       "dir": "up",
+       "text": {
+        "en": "Nifty may rise a little",
+        "mr": "निफ्टी थोडा वाढू शकतो"
+       }
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "Lower than last time",
+      "mr": "मागच्या वेळेपेक्षा कमी"
+     },
+     "moves": [
+      {
+       "dir": "flat",
+       "text": {
+        "en": "Little effect on gold",
+        "mr": "सोन्यावर फार परिणाम नाही"
+       }
+      },
+      {
+       "dir": "down",
+       "text": {
+        "en": "Nifty may fall a little",
+        "mr": "निफ्टी थोडा घसरू शकतो"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "MoSPI",
+     "url": "https://www.mospi.gov.in/release-calendar"
+    }
+   ],
+   "alert": {
+    "at": "2027-01-07T15:30:00+05:30",
+    "text": {
+     "en": "GDP is the value of all goods and services made in India. The number shows how fast it grows.\nLast time: 7.7%.\nHigher than last time: Little effect on gold, Nifty may rise a little.\nLower than last time: Little effect on gold, Nifty may fall a little.",
+     "mr": "GDP म्हणजे देशात तयार झालेला सगळा माल आणि सेवा. तो किती वेगाने वाढतो, हे यातून कळते.\nमागच्या वेळी: 7.7%.\nमागच्या वेळेपेक्षा जास्त: सोन्यावर फार परिणाम नाही, निफ्टी थोडा वाढू शकतो.\nमागच्या वेळेपेक्षा कमी: सोन्यावर फार परिणाम नाही, निफ्टी थोडा घसरू शकतो."
+    },
+    "title": {
+     "en": "🟠 Today 4:00 PM: Growth of India (GDP)",
+     "mr": "🟠 आज दुपारी 4 वाजता: भारताची आर्थिक वाढ (GDP)"
+    }
+   }
+  },
+  {
+   "id": "us_jobs-2027-01-08",
+   "when": "2027-01-08T19:00:00+05:30",
+   "level": 4,
+   "title": {
+    "en": "🔴 (IMP) US jobs report",
+    "mr": "🔴 (महत्त्वाचे) अमेरिकेतील नोकऱ्यांचा अहवाल"
+   },
+   "lines": [
+    {
+     "en": "This number shows how many new jobs came in the US last month.",
+     "mr": "मागच्या महिन्यात अमेरिकेत किती नवीन नोकऱ्या आल्या, हे यातून कळते."
+    },
+    {
+     "en": "Last time: 6,000 jobs lost.",
+     "mr": "मागच्या वेळी: 6,000 नोकऱ्या कमी."
+    }
+   ],
+   "cases": [
+    {
+     "label": {
+      "en": "More jobs than last time",
+      "mr": "मागच्या वेळेपेक्षा जास्त नोकऱ्या"
+     },
+     "moves": [
+      {
+       "dir": "down",
+       "text": {
+        "en": "Gold may fall",
+        "mr": "सोने घसरू शकते"
+       }
+      },
+      {
+       "dir": "down",
+       "text": {
+        "en": "Nifty may fall a little",
+        "mr": "निफ्टी थोडा घसरू शकतो"
+       }
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "Fewer jobs than last time",
+      "mr": "मागच्या वेळेपेक्षा कमी नोकऱ्या"
+     },
+     "moves": [
+      {
+       "dir": "up",
+       "text": {
+        "en": "Gold may rise",
+        "mr": "सोने वाढू शकते"
+       }
+      },
+      {
+       "dir": "up",
+       "text": {
+        "en": "Nifty may rise a little",
+        "mr": "निफ्टी थोडा वाढू शकतो"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "BLS",
+     "url": "https://www.bls.gov/news.release/empsit.toc.htm"
+    }
+   ],
+   "alert": {
+    "at": "2027-01-08T18:30:00+05:30",
+    "text": {
+     "en": "This number shows how many new jobs came in the US last month.\nLast time: 6,000 jobs lost.\nMore jobs than last time: Gold may fall, Nifty may fall a little.\nFewer jobs than last time: Gold may rise, Nifty may rise a little.",
+     "mr": "मागच्या महिन्यात अमेरिकेत किती नवीन नोकऱ्या आल्या, हे यातून कळते.\nमागच्या वेळी: 6,000 नोकऱ्या कमी.\nमागच्या वेळेपेक्षा जास्त नोकऱ्या: सोने घसरू शकते, निफ्टी थोडा घसरू शकतो.\nमागच्या वेळेपेक्षा कमी नोकऱ्या: सोने वाढू शकते, निफ्टी थोडा वाढू शकतो."
+    },
+    "title": {
+     "en": "🔴 Today 7:00 PM: US jobs report",
+     "mr": "🔴 आज संध्याकाळी 7 वाजता: अमेरिकेतील नोकऱ्यांचा अहवाल"
+    }
+   }
+  },
+  {
+   "id": "in_cpi-2027-01-12",
+   "when": "2027-01-12T16:00:00+05:30",
+   "level": 3,
+   "title": {
+    "en": "🟠 Inflation in India",
+    "mr": "🟠 भारतातील महागाई"
+   },
+   "lines": [
+    {
+     "en": "This number shows how fast prices rise in India.",
+     "mr": "भारतात भाव किती वेगाने वाढतात, हे यातून कळते."
+    },
+    {
+     "en": "Last time: 6.17%.",
+     "mr": "मागच्या वेळी: 6.17%."
+    }
+   ],
+   "cases": [
+    {
+     "label": {
+      "en": "Higher than last time",
+      "mr": "मागच्या वेळेपेक्षा जास्त"
+     },
+     "moves": [
+      {
+       "dir": "flat",
+       "text": {
+        "en": "Little effect on gold",
+        "mr": "सोन्यावर फार परिणाम नाही"
+       }
+      },
+      {
+       "dir": "down",
+       "text": {
+        "en": "Nifty may fall a little",
+        "mr": "निफ्टी थोडा घसरू शकतो"
+       }
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "Lower than last time",
+      "mr": "मागच्या वेळेपेक्षा कमी"
+     },
+     "moves": [
+      {
+       "dir": "flat",
+       "text": {
+        "en": "Little effect on gold",
+        "mr": "सोन्यावर फार परिणाम नाही"
+       }
+      },
+      {
+       "dir": "up",
+       "text": {
+        "en": "Nifty may rise a little",
+        "mr": "निफ्टी थोडा वाढू शकतो"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "MoSPI",
+     "url": "https://www.mospi.gov.in/release-calendar"
+    }
+   ],
+   "alert": {
+    "at": "2027-01-12T15:30:00+05:30",
+    "text": {
+     "en": "This number shows how fast prices rise in India.\nLast time: 6.17%.\nHigher than last time: Little effect on gold, Nifty may fall a little.\nLower than last time: Little effect on gold, Nifty may rise a little.",
+     "mr": "भारतात भाव किती वेगाने वाढतात, हे यातून कळते.\nमागच्या वेळी: 6.17%.\nमागच्या वेळेपेक्षा जास्त: सोन्यावर फार परिणाम नाही, निफ्टी थोडा घसरू शकतो.\nमागच्या वेळेपेक्षा कमी: सोन्यावर फार परिणाम नाही, निफ्टी थोडा वाढू शकतो."
+    },
+    "title": {
+     "en": "🟠 Today 4:00 PM: Inflation in India",
+     "mr": "🟠 आज दुपारी 4 वाजता: भारतातील महागाई"
+    }
+   }
+  },
+  {
+   "id": "us_cpi-2027-01-13",
+   "when": "2027-01-13T19:00:00+05:30",
+   "level": 4,
+   "title": {
+    "en": "🔴 (IMP) US inflation",
+    "mr": "🔴 (महत्त्वाचे) अमेरिकेतील महागाई"
+   },
+   "lines": [
+    {
+     "en": "This number shows how fast prices rise in the US.",
+     "mr": "अमेरिकेत भाव किती वेगाने वाढतात, हे यातून कळते."
+    },
+    {
+     "en": "Last time: 3.7%.",
+     "mr": "मागच्या वेळी: 3.7%."
+    }
+   ],
+   "cases": [
+    {
+     "label": {
+      "en": "Higher than last time",
+      "mr": "मागच्या वेळेपेक्षा जास्त"
+     },
+     "moves": [
+      {
+       "dir": "down",
+       "text": {
+        "en": "Gold may fall",
+        "mr": "सोने घसरू शकते"
+       }
+      },
+      {
+       "dir": "down",
+       "text": {
+        "en": "Nifty may fall",
+        "mr": "निफ्टी घसरू शकतो"
+       }
+      }
+     ]
+    },
+    {
+     "label": {
+      "en": "Lower than last time",
+      "mr": "मागच्या वेळेपेक्षा कमी"
+     },
+     "moves": [
+      {
+       "dir": "up",
+       "text": {
+        "en": "Gold may rise",
+        "mr": "सोने वाढू शकते"
+       }
+      },
+      {
+       "dir": "up",
+       "text": {
+        "en": "Nifty may rise",
+        "mr": "निफ्टी वाढू शकतो"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "BLS",
+     "url": "https://www.bls.gov/news.release/cpi.toc.htm"
+    }
+   ],
+   "alert": {
+    "at": "2027-01-13T18:30:00+05:30",
+    "text": {
+     "en": "This number shows how fast prices rise in the US.\nLast time: 3.7%.\nHigher than last time: Gold may fall, Nifty may fall.\nLower than last time: Gold may rise, Nifty may rise.",
+     "mr": "अमेरिकेत भाव किती वेगाने वाढतात, हे यातून कळते.\nमागच्या वेळी: 3.7%.\nमागच्या वेळेपेक्षा जास्त: सोने घसरू शकते, निफ्टी घसरू शकतो.\nमागच्या वेळेपेक्षा कमी: सोने वाढू शकते, निफ्टी वाढू शकतो."
+    },
+    "title": {
+     "en": "🔴 Today 7:00 PM: US inflation",
+     "mr": "🔴 आज संध्याकाळी 7 वाजता: अमेरिकेतील महागाई"
+    }
+   }
+  }
+ ],
+ "news": [
+  {
+   "id": "crude-2027-01-02-4788",
+   "when": "2027-01-02T12:16:01+05:30",
+   "level": 4,
+   "title": {
+    "en": "🔴 (IMP) Crude Oil Prices Rise",
+    "mr": "🔴 (महत्त्वाचे) कच्चे तेल महागले"
+   },
+   "lines": [
+    {
+     "en": "Crude oil futures surged nearly 8% after renewed airstrikes on Iran.",
+     "mr": "इराणवरील हल्ल्यांमुळे कच्चे तेल 8% महागले."
+    },
+    {
+     "en": "India imports most of its oil, so higher prices increase inflation and pressure the economy.",
+     "mr": "भारत बाहेरून तेल घेतो, त्यामुळे तेल महागल्यास देशात महागाई वाढते."
+    },
+    {
+     "en": "Only one website reports this so far.",
+     "mr": "आतापर्यंत फक्त एका वेबसाइटने ही बातमी दिली आहे."
+    }
+   ],
+   "cases": [
+    {
+     "label": null,
+     "moves": [
+      {
+       "dir": "up",
+       "text": {
+        "en": "Gold may rise a little",
+        "mr": "सोने थोडे वाढू शकते"
+       }
+      },
+      {
+       "dir": "down",
+       "text": {
+        "en": "Nifty may fall",
+        "mr": "निफ्टी घसरू शकतो"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Economic Times",
+     "url": "https://economictimes.indiatimes.com/markets/commodities/news/renewed-attacks-on-iran-put-fresh-upward-pressure-on-oil-prices/articleshow/137241204.cms"
+    }
+   ]
+  },
+  {
+   "id": "war-2027-01-02-64eb",
+   "when": "2027-01-02T09:15:44+05:30",
+   "level": 4,
+   "title": {
+    "en": "🔴 (IMP) Iran War Escalates With Missile Strikes",
+    "mr": "🔴 (महत्त्वाचे) इराण युद्धाची आग अधिक भडकली"
+   },
+   "lines": [
+    {
+     "en": "US and Israel launched fresh strikes on Iran, leading to retaliatory missile attacks.",
+     "mr": "अमेरिका आणि इस्रायलच्या हल्ल्यानंतर इराणने क्षेपणास्त्रे डागली."
+    },
+    {
+     "en": "Wars increase crude oil prices, which makes things expensive in India and can pull down the Nifty.",
+     "mr": "युद्धामुळे कच्चे तेल महाग होते, ज्यामुळे भारतातील खर्च वाढून निफ्टी घसरू शकतो."
+    }
+   ],
+   "cases": [
+    {
+     "label": null,
+     "moves": [
+      {
+       "dir": "up",
+       "text": {
+        "en": "Gold may rise",
+        "mr": "सोने वाढू शकते"
+       }
+      },
+      {
+       "dir": "down",
+       "text": {
+        "en": "Nifty may fall",
+        "mr": "निफ्टी घसरू शकतो"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/trump-says-us-and-israel-have-resumed-strikes-on-iran?traffic_source=rss"
+    },
+    {
+     "name": "BusinessLine",
+     "url": "https://www.thehindubusinessline.com/news/world/trump-announces-major-us-israel-strikes-on-iran-explosions-rock-tehran/article71882484.ece"
+    },
+    {
+     "name": "NDTV Profit",
+     "url": "https://www.ndtvprofit.com/business/uae-attacked-blasts-heard-in-dubai-after-us-israel-launch-fresh-strikes-on-iran-12540273#publisher=newsstand"
+    },
+    {
+     "name": "Mint",
+     "url": "https://www.livemint.com/market/stock-market-news/the-iran-war-reignites-markets-face-a-rocky-start-to-2027-11798855097578.html"
+    }
+   ],
+   "alert": {
+    "title": {
+     "en": "🔴 Iran War Escalates With Missile Strikes",
+     "mr": "🔴 इराण युद्धाची आग अधिक भडकली"
+    },
+    "text": {
+     "en": "US and Israel launched fresh strikes on Iran, leading to retaliatory missile attacks.\nGold may rise, Nifty may fall.",
+     "mr": "अमेरिका आणि इस्रायलच्या हल्ल्यानंतर इराणने क्षेपणास्त्रे डागली.\nसोने वाढू शकते, निफ्टी घसरू शकतो."
+    }
+   }
+  },
+  {
+   "id": "trade-2027-01-02-c26a",
+   "when": "2027-01-02T03:15:43+05:30",
+   "level": 2,
+   "title": {
+    "en": "🟡 US raises car tariffs on Canada",
+    "mr": "🟡 अमेरिकेने कॅनडाच्या गाड्यांवर कर वाढवला"
+   },
+   "lines": [
+    {
+     "en": "The US increased import taxes on cars from Canada.",
+     "mr": "अमेरिकेने कॅनडामधून येणाऱ्या गाड्यांवरील कर वाढवला."
+    },
+    {
+     "en": "This escalation in trade tensions harms global automotive trade.",
+     "mr": "व्यापार तणाव वाढल्यामुळे जागतिक व्यापाराला फटका बसतो."
+    }
+   ],
+   "cases": [
+    {
+     "label": null,
+     "moves": [
+      {
+       "dir": "up",
+       "text": {
+        "en": "Gold may rise",
+        "mr": "सोने वाढू शकते"
+       }
+      },
+      {
+       "dir": "down",
+       "text": {
+        "en": "Nifty may fall",
+        "mr": "निफ्टी घसरू शकतो"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2027/1/1/trump-raises-canada-car-tariffs-why-its-a-major-escalation-of-trade-war?traffic_source=rss"
+    }
+   ]
+  },
+  {
+   "id": "share_move-2027-01-01-UJINPHARMA",
+   "when": "2027-01-01T23:54:49+05:30",
+   "level": 1,
+   "title": {
+    "en": "🟢 Ujin Pharma: big rise",
+    "mr": "🟢 Ujin Pharma: शेअर खूप वाढला"
+   },
+   "lines": [
+    {
+     "en": "The share rose 15.5% in one day: from ₹190 to ₹220.",
+     "mr": "शेअर एका दिवसात 15.5% वाढला: ₹190 वरून ₹220 वर."
+    },
+    {
+     "en": "Reason not known yet.",
+     "mr": "कारण अजून समजलेले नाही."
+    }
+   ],
+   "cases": [
+    {
+     "label": null,
+     "moves": [
+      {
+       "dir": "flat",
+       "text": {
+        "en": "Little effect on Nifty",
+        "mr": "निफ्टीवर फार परिणाम नाही"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "NSE",
+     "url": "https://www.nseindia.com/all-reports"
+    }
+   ]
+  },
+  {
+   "id": "share_move-2027-01-01-WAAREERTL",
+   "when": "2027-01-01T23:54:49+05:30",
+   "level": 1,
+   "title": {
+    "en": "🟢 Waaree Renewable Technologies: big rise",
+    "mr": "🟢 Waaree Renewable Technologies: शेअर खूप वाढला"
+   },
+   "lines": [
+    {
+     "en": "The share rose 11.7% in one day: from ₹545 to ₹609.",
+     "mr": "शेअर एका दिवसात 11.7% वाढला: ₹545 वरून ₹609 वर."
+    },
+    {
+     "en": "Reason not known yet.",
+     "mr": "कारण अजून समजलेले नाही."
+    }
+   ],
+   "cases": [
+    {
+     "label": null,
+     "moves": [
+      {
+       "dir": "flat",
+       "text": {
+        "en": "Little effect on Nifty",
+        "mr": "निफ्टीवर फार परिणाम नाही"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "NSE",
+     "url": "https://www.nseindia.com/all-reports"
+    }
+   ]
+  },
+  {
+   "id": "share_move-2027-01-01-BAJEL",
+   "when": "2027-01-01T23:54:49+05:30",
+   "level": 1,
+   "title": {
+    "en": "🟢 Bajel Projects: big rise",
+    "mr": "🟢 Bajel Projects: शेअर खूप वाढला"
+   },
+   "lines": [
+    {
+     "en": "The share rose 11.2% in one day: from ₹126 to ₹140.",
+     "mr": "शेअर एका दिवसात 11.2% वाढला: ₹126 वरून ₹140 वर."
+    },
+    {
+     "en": "Reason not known yet.",
+     "mr": "कारण अजून समजलेले नाही."
+    }
+   ],
+   "cases": [
+    {
+     "label": null,
+     "moves": [
+      {
+       "dir": "flat",
+       "text": {
+        "en": "Little effect on Nifty",
+        "mr": "निफ्टीवर फार परिणाम नाही"
+       }
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "name": "NSE",
+     "url": "https://www.nseindia.com/all-reports"
+    }
+   ]
+  }
+ ]
+}
