@@ -12,6 +12,9 @@ MUST = ["RBI raises repo rate by 50 basis points in a surprise move", "Oil jumps
 NOT = ["5 stocks to buy today", "Broker raises target price of Tata Motors", "Sensex ends 120 points higher", "Small company wins order of ₹40 crore", "IPO subscribed 12 times",
        "Nifty may touch 30,000, says expert", "Gold rate today in Mumbai, Pune and Delhi", "Bitcoin crosses a new high"]
 
+LESS = ["US raises tariffs on cars from Canada to 35%", "Ceasefire in Sudan ends, fighting starts again", "India cuts import duty on UK whisky under trade deal",  # yellow
+        "Crude oil rises 3.5% after OPEC cuts supply", "Foreign investors sell shares worth ₹5,100 crore in one day"]  # orange or yellow
+
 
 def make(net, state):
     s = {n: os.environ.get(n, "").strip() for n in util.SECRET_NAMES}
@@ -23,7 +26,7 @@ def example(text, now):
 
 
 def test(net, store=None):
-    """Looks at every key and lets Gemini choose from 15 example headlines. One request. Nothing is published."""
+    """Looks at every key and lets Gemini choose from example headlines. 2 or 3 requests. Nothing is published."""
     bot, now = make(net, None), net.now()
     log("KEYS:")
     for n in util.SECRET_NAMES[:5]:
@@ -52,6 +55,11 @@ def test(net, store=None):
             log("\n ", c["rule"], c["side"], c["level"], "|", c["title"]["en"], "|", c["title"]["mr"])
             for l in c["lines"]:
                 log("   ", l["en"], "|", l["mr"])
+        log("\nLEVELS of smaller news, none should be 4:")
+        bot.state["cards"] = []
+        bot.headlines(now, look=[example(t, now) for t in LESS], example=True)
+        for c in bot.state["cards"]:
+            log("  level", c["level"], c["rule"], c["side"], "|", c["heads"][0])
         real = (store.load() if store else None) or {}
         if real.get("queue"):
             log("\nREAL HEADLINES THAT ARE WAITING:", len(real["queue"]))
