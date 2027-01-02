@@ -151,12 +151,20 @@ def choose(state, rules, now):
     return out, left
 
 
+def mark(c, settings):
+    """A small word after the title of important news, only on the page of the app. Empty in the settings = no word."""
+    word = settings.get("app_mark")
+    if word and c["level"] == 3:
+        c["title"] = {l: f"{t} {word[l]}" if t else t for l, t in c["title"].items()}  # a new one: the notification keeps the short title
+    return c
+
+
 def build(state, rules, cfg, settings, now):
     chosen, left = choose(state, rules, now)
     shown = {c["id"] for c in chosen}
     soon = [e for e in events.coming(cfg, state, now, rules["limits"]["coming_days"]) if f"{e[0]}-{e[1]}" not in shown]
     return {"v": 1, "updated": iso(now), "addresses": settings["addresses"], "labels": rules["labels"], "quiet": settings["app_quiet"],
-            "coming": [coming_card(ev, d, t, rules, cfg, state, settings) for ev, d, t in soon], "news": [news_card(c, rules) for c in chosen]}, left
+            "coming": [mark(coming_card(ev, d, t, rules, cfg, state, settings), settings) for ev, d, t in soon], "news": [mark(news_card(c, rules), settings) for c in chosen]}, left
 
 
 def check(n):

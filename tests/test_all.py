@@ -125,7 +125,9 @@ def make(t, state=None, key="AIza-test-key-123"):
     net.brain = reader
     os.environ.update(GEMINI_API_KEY=key, TELEGRAM_BOT_TOKEN="99:telegram-test", TELEGRAM_CHAT_IDS="111, 222", BLS_API_KEY="bls-test")
     st = state or {"weekly": t.date().isoformat(), "evening": t.date().isoformat(), "look": t.date().isoformat()}
-    return net, run.make(net, st)
+    b = run.make(net, st)
+    b.set = {k: v for k, v in b.set.items() if k != "app_mark"}  # has its own tests
+    return net, b
 
 
 def put_all(net, hs, names=("Economic Times", "Mint markets"), minutes=5):
@@ -560,7 +562,7 @@ n = b.file()
 ok("8 cards a day, level 3 first, then newest", [c["id"] for c in n["news"]] == ["x2", "x0", "x1", "x3", "x4", "x5", "x6", "x7", "yesterday"], [c["id"] for c in n["news"]])
 b.state["cards"][0]["title"] = {"en": "x", "mr": ""}
 ok("a mistake in the file: not published, message", b.file() is None and any("new file has a mistake" in t for _, t in net.sent))
-n = cards.build({**bot.core.fresh()}, RULES, CFG, SET, ist("2027-01-01T20:00"))[0]
+n = cards.build({**bot.core.fresh()}, RULES, CFG, {**SET, "app_mark": None}, ist("2027-01-01T20:00"))[0]
 ok("first file: 14 days of coming events, nearest first", [c["id"] for c in n["coming"]] == ["in_gdp-2027-01-07", "us_jobs-2027-01-08", "in_cpi-2027-01-12", "us_cpi-2027-01-13"] and not cards.check(n), cards.check(n))
 json.dump(n, open(os.path.join(os.path.dirname(HERE), "tests", "files", "first.json"), "w"), ensure_ascii=False, indent=1)
 ORDER = open(os.path.join(os.path.dirname(HERE), "ORDER.md"), encoding="utf8").read() if os.path.exists(os.path.join(os.path.dirname(HERE), "ORDER.md")) else ""
@@ -671,6 +673,18 @@ net, b = make(ist("2026-12-16T11:00"))
 put_all(net, [H])
 b.run()
 ok("colour of big news, also in the file for the app no change", net.sent and all(t.startswith("🔴 ") for _, t in net.sent) and not any(x in json.dumps(b.file(), ensure_ascii=False) for x in "🔴🟡🟢"), net.sent)
+net, b = make(ist("2027-01-08T11:00"))
+b.set = SET
+put_all(net, [H])
+net.brain = lambda q: {"stories": [dict(s, level=3 if i == 0 else 2) for i, s in enumerate(reader(q)["stories"])], "expected": []}
+n = b.run()
+f = {c["id"]: c for c in n["coming"]}
+ok("important: small word after the title, in both languages", n["news"][0]["title"]["en"].endswith(" (IMP)") and n["news"][0]["title"]["mr"].endswith(" (महत्त्वाचे)") and f["us_jobs-2027-01-08"]["title"]["mr"] == "अमेरिकेतील नोकऱ्यांचा अहवाल (महत्त्वाचे)", n["news"][0]["title"])
+ok("medium: no word", not any("(IMP)" in c["title"]["en"] for c in n["coming"] + n["news"] if c["level"] == 2) and any(c["level"] == 2 for c in n["coming"]))
+ok("no word in notifications and on Telegram", "IMP" not in json.dumps([c.get("alert") for c in n["coming"] + n["news"]]) and not any("IMP" in t for _, t in net.sent) and len(net.sent) > 0)
+b.run()
+ok("the word comes only once", b.file()["news"][0]["title"]["en"].count("(IMP)") == 1 and not cards.check(b.file()))
+ok("an empty title stays empty", cards.mark({"level": 3, "title": {"en": "x", "mr": ""}}, SET)["title"] == {"en": "x (IMP)", "mr": ""})
 ok("the quiet hours stand in the file", b.file()["quiet"] == ["22:00", "07:00"])
 
 # who gets what on Telegram

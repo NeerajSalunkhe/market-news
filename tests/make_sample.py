@@ -6,6 +6,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     import test_all as T
 out = os.environ["OUT"]
 net, b = T.make(T.ist("2027-01-08T20:00"))
+b.set = T.SET
 b.state["results"]["in_gdp-2027-01-07"] = {}
 b.state["expected"]["us_jobs-2027-01-08"] = [{"number": 150000, "kind": "month", "name": "Mint", "url": "https://www.livemint.com/x", "when": T.iso(net.t)}]
 net.pages["api.bls.gov"] = T.bls(250)
