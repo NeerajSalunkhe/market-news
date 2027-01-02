@@ -53,6 +53,11 @@ def share_lines(c, rules):
     return title, lines
 
 
+def colour(c):
+    """How important, like on Forex Factory. Not up or down."""
+    return "🔴" if c["level"] == 3 else "🟢" if "share" in c or c.get("rule") == "share_move" else "🟡"
+
+
 def spoken(t, way):
     """19:00 = "संध्याकाळी 7 वाजता" or "7:00 PM"."""
     h, m = t.hour, t.minute

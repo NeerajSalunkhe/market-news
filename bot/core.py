@@ -312,7 +312,7 @@ class Bot:
 
     def event_text(self, ev, day, t):
         c = cards.coming_card(ev, day, t, self.rules, self.cfg, self.state)
-        out = [f"{c['title']['en']} at {t.astimezone(IST).strftime('%H:%M')} (India time)."] + [l["en"] for l in c["lines"][1:]]
+        out = [f"{cards.colour(c)} {c['title']['en']} at {t.astimezone(IST).strftime('%H:%M')} (India time)."] + [l["en"] for l in c["lines"][1:]]
         return "\n".join(out + [f"{k['label']['en']}: " + ", ".join(m["text"]["en"].lower() for m in k["moves"]) + "." for k in c["cases"]])
 
     def remind(self, now):
@@ -373,7 +373,7 @@ class Bot:
 
     def tell_card(self, c):
         x = cards.news_card(c, self.rules)
-        t = [x["title"]["en"]] + [l["en"] for l in x["lines"]] + [", ".join(m["text"]["en"] for k in x["cases"] for m in k["moves"]), "Source: " + ", ".join(s["name"] for s in x["sources"])]
+        t = [f"{cards.colour(c)} {x['title']['en']}"] + [l["en"] for l in x["lines"]] + [", ".join(m["text"]["en"] for k in x["cases"] for m in k["moves"]), "Source: " + ", ".join(s["name"] for s in x["sources"])]
         self.tg.once("card-" + c["id"], "\n".join(y for y in t if y))
 
     # ---------- shares ----------

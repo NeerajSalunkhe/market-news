@@ -338,7 +338,7 @@ c = n["news"][0]
 ok("surprise up", c["id"] == "us_jobs-2027-01-08" and c["title"]["en"] == "Many new jobs in the US" and c["lines"][0]["en"] == "2,50,000 new jobs came in the US. 1,50,000 were expected.", c)
 ok("surprise up: one clear effect", [m["dir"] for m in c["cases"][0]["moves"]] == ["down", "down"] and c["cases"][0]["label"] is None and len(c["cases"]) == 1)
 ok("the card is no longer under coming", all(x["id"] != c["id"] for x in n["coming"]))
-ok("result goes to Telegram once", len([t for _, t in net.sent if t.startswith("Many new jobs")]) == 1)
+ok("result goes to Telegram once", len([t for _, t in net.sent if t.startswith("🔴 Many new jobs")]) == 1)
 ok("last number is remembered", b.state["last"]["us_jobs"]["month"] == 250000)
 c = jobs(40, 150000)[4]["news"][0]
 ok("surprise down", c["title"]["en"] == "Few new jobs in the US" and [m["dir"] for m in c["cases"][0]["moves"]] == ["up", "up"])
@@ -662,6 +662,15 @@ net, b = make(ist("2026-12-16T11:00"))
 net.brain = lambda q: {"stories": [dict(s, level=2) for s in reader(q)["stories"]], "expected": []}
 put_all(net, [H])
 ok("smaller news does not ring", "alert" not in b.run()["news"][0])
+ok("colours: big, medium, one company", [cards.colour(c) for c in ({"level": 3, "rule": "crude"}, {"level": 2, "rule": "trade"}, {"level": 2, "rule": "share_move"}, {"level": 2, "rule": "x", "share": {}}, {"level": 3, "rule": "x", "share": {}})] == ["🔴", "🟡", "🟢", "🟢", "🔴"])
+for ev, day, t, want in (("us_jobs", "2027-01-08", "2027-01-08T18:31", "🔴 US jobs report at 19:00"), ("in_gdp", "2027-01-07", "2027-01-07T15:31", "🟡 ")):
+    net, b = make(ist(t))
+    b.remind(net.now())
+    ok("colour of the reminder: " + ev, len(net.sent) == 1 and net.sent[0][1].startswith(want), net.sent)
+net, b = make(ist("2026-12-16T11:00"))
+put_all(net, [H])
+b.run()
+ok("colour of big news, also in the file for the app no change", net.sent and all(t.startswith("🔴 ") for _, t in net.sent) and not any(x in json.dumps(b.file(), ensure_ascii=False) for x in "🔴🟡🟢"), net.sent)
 ok("the quiet hours stand in the file", b.file()["quiet"] == ["22:00", "07:00"])
 
 # who gets what on Telegram
