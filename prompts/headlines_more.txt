@@ -1,5 +1,7 @@
 More exact:
-- level 3: can move the Nifty by 1% or more, or gold by 1.5% or more. level 2: smaller, but it clearly fits one row.
+- level 4: can move the Nifty by 1% or more, or gold by 1.5% or more.
+  level 3: clearly moves the whole Nifty or gold, but less: about 0.5% for the Nifty or 0.7% for gold.
+  level 2: fits one row, but hardly moves the whole market. It touches only some companies, or it is far away from India.
 - One story = one entry, also if its headlines fit two rows. Then take the row of the cause that matters most.
 - side: look at the table again for every story. share_move, us_market, market_move, rupee: a = it fell, b = it rose. crude: a = it rose, b = it fell.
 - side "unclear" only if the text does not say which side it is.

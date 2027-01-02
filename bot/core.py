@@ -12,13 +12,16 @@ MOVED = re.compile(r"share|stock|scrip|crash|plunge|tumble|slump|surge|soar|zoom
 
 def fresh():
     return {"v": 1, "last_good": None, "seen": {}, "heads": [], "queue": [], "cards": [], "dropped": [], "sources": {}, "gemini": {}, "dates": {}, "expected": {}, "results": {}, "last": {},
-            "told": {}, "actions": {}, "counts": {}, "weekly": None, "evening": None, "look": None}
+            "told": {}, "actions": {}, "counts": {}, "weekly": None, "evening": None, "look": None, "levels": 4}
 
 
 class Bot:
     def __init__(self, net, rules, sources, settings, cfg, state, secrets):
         self.net, self.rules, self.sources, self.set, self.cfg = net, rules, sources, settings, cfg
         self.state = {**fresh(), **(state or {})}
+        if state and "levels" not in state:  # saved before 2 January 2027, when there were only the levels 3 and 2. Can go later
+            for c in self.state["cards"]:
+                c["level"] = 1 if "share" in c else c["level"] + 1 if c["level"] == 3 or c.get("event") else 2
         self.by = {r["id"]: r for r in rules["rules"]}
         self.secrets = secrets
         self.tg = Telegram(net, self.state, secrets.get("TELEGRAM_BOT_TOKEN"), secrets.get("TELEGRAM_CHAT_IDS"))
@@ -239,7 +242,7 @@ class Bot:
                 return "!already on the card of the event"
         if not words.enough(r, given, words.has(given, self.nifty_names()), self.rules["limits"]):
             return "!below the limit of the rule " + s["rule"]
-        if s["side"] not in ("a", "b", "unclear") or s["level"] not in (2, 3):
+        if s["side"] not in ("a", "b", "unclear") or s["level"] not in (2, 3, 4):
             return "side or level"
         for l in ("en", "mr"):
             for f, most in (("title", 13), ("what", 26), ("why", 30)):
@@ -281,9 +284,9 @@ class Bot:
             if "share" not in old and not old.get("nse") and (old["side"] != s["side"] or s["level"] > old["level"] or news):
                 old.update(title=title, lines=lines, side=s["side"], level=max(s["level"], old["level"]), when=iso(now))
             return old
-        c = {"id": ev or f"{rule}-{day}-{qs[0]['k'][:4]}", "rule": rule, "side": s["side"], "level": s["level"], "when": iso(now), "first": iso(now), "title": title, "lines": lines, "heads": [], "sources": []}
+        c = {"id": ev or f"{rule}-{day}-{qs[0]['k'][:4]}", "rule": rule, "side": s["side"], "level": r["event"]["level"] if ev else s["level"], "when": iso(now), "first": iso(now), "title": title, "lines": lines, "heads": [], "sources": []}
         if rule == "share_move":
-            c.update(level=2, share={"name": title["en"]}, reasons=[], side=s["side"] if s["side"] != "unclear" else "a")
+            c.update(level=1, share={"name": title["en"]}, reasons=[], side=s["side"] if s["side"] != "unclear" else "a")
             c["share"]["nifty"] = words.has(title["en"], self.nifty_names())
         if rule == "market_move":
             c["gold"] = self.about_gold(rule, qs)
@@ -310,15 +313,11 @@ class Bot:
 
     # ---------- events ----------
 
-    def event_text(self, ev, day, t):
-        c = cards.coming_card(ev, day, t, self.rules, self.cfg, self.state)
-        out = [f"{cards.colour(c)} {c['title']['en']} at {t.astimezone(IST).strftime('%H:%M')} (India time)."] + [l["en"] for l in c["lines"][1:]]
-        return "\n".join(out + [f"{k['label']['en']}: " + ", ".join(m["text"]["en"].lower() for m in k["moves"]) + "." for k in c["cases"]])
-
     def remind(self, now):
         for ev, d, t in events.coming(self.cfg, self.state, now, 1):
             if timedelta(0) < t - now <= timedelta(minutes=self.set["remind_before_event_minutes"] + 1):
-                self.tg.once(f"remind-{ev}-{d}", self.event_text(ev, d, t))
+                c = cards.coming_card(ev, d, t, self.rules, self.cfg, self.state, self.set)
+                self.tg.once(f"remind-{ev}-{d}", *cards.message(cards.mark({**c, "title": c["alert"]["title"]}, self.set), self.rules))
 
     def tone(self, ev, res):
         """Did the words of the central bank become stricter or softer? One request."""
@@ -362,7 +361,7 @@ class Bot:
             self.state["results"][k] = {x: y for x, y in res.items() if x != "text"}
             self.state["last"][ev] = {**events.last_of(ev, self.cfg, self.state), **{x: y for x, y in res.items() if x in ("month", "year", "quarter", "rate", "page")}}
             log("event result:", k, title["en"], "|", lines[0]["en"])
-            self.tell_card(card)
+            self.tell(cards.mark(cards.news_card(card, self.rules), self.set))
             new = True
         return new
 
@@ -371,10 +370,11 @@ class Bot:
         a, b = timedelta(minutes=self.set["wait_before_event_minutes"]), timedelta(minutes=self.set["wait_after_event_minutes"])
         return [(e, d, t) for e, d, t in events.all_events(self.cfg, self.state) if e != "budget" and t - a <= now <= t + b and f"{e}-{d}" not in self.state["results"]]
 
-    def tell_card(self, c):
-        x = cards.news_card(c, self.rules)
-        t = [f"{cards.colour(c)} {x['title']['en']}"] + [l["en"] for l in x["lines"]] + [", ".join(m["text"]["en"] for k in x["cases"] for m in k["moves"]), "Source: " + ", ".join(s["name"] for s in x["sources"])]
-        self.tg.once("card-" + c["id"], "\n".join(y for y in t if y))
+    def tell(self, c):
+        """One card of the file to Telegram. Once more only if it became more important. Yellow and green come without a sound."""
+        k = "card-" + c["id"]
+        if k not in self.state["told"] and not any(f"{k}-{n}" in self.state["told"] for n in range(c["level"], 5)):
+            self.tg.once(f"{k}-{c['level']}", *cards.message(c, self.rules), quiet=c["level"] < 3)
 
     # ---------- shares ----------
 
@@ -516,7 +516,7 @@ class Bot:
                 self.add_source(old, {"title": "", "url": src["url"], "site": "NSE", "official": True})
                 todays.append(old)
             elif len([c for c in todays if c["first"][:10] == day]) < L["share_cards_a_day"]:
-                c = {"id": f"share_move-{day}-{s['symbol']}", "rule": "share_move", "side": "a" if s["percent"] < 0 else "b", "level": 2, "when": iso(now), "first": iso(now),
+                c = {"id": f"share_move-{day}-{s['symbol']}", "rule": "share_move", "side": "a" if s["percent"] < 0 else "b", "level": 1, "when": iso(now), "first": iso(now),
                      "title": {"en": s["name"], "mr": s["name"]}, "lines": [], "heads": [], "sources": [dict(src)], "share": new, "reasons": []}
                 st["cards"].append(c)
                 todays.append(c)
@@ -542,10 +542,10 @@ class Bot:
         lines = [one, old["lines"][1] if old else T["no_reason"]]
         side = "a" if p < 0 else "b"
         if old:
-            old.update(title=title, lines=lines, side=side, when=iso(now), nse=True, level=3)
+            old.update(title=title, lines=lines, side=side, when=iso(now), nse=True, level=4)
             self.add_source(old, {"title": "", "url": src["url"], "site": "NSE", "official": True})
         else:
-            self.state["cards"].append({"id": f"market_move-{day}-{what}", "rule": "market_move", "side": side, "level": 3, "when": iso(now), "first": iso(now), "title": title, "lines": lines, "heads": [], "sources": [dict(src)], "gold": what == "gold", "nse": True})
+            self.state["cards"].append({"id": f"market_move-{day}-{what}", "rule": "market_move", "side": side, "level": 4, "when": iso(now), "first": iso(now), "title": title, "lines": lines, "heads": [], "sources": [dict(src)], "gold": what == "gold", "nse": True})
 
     def second_look(self, now):
         """Once in the evening: all headlines of the day that had a word of the table but were left out."""
@@ -618,8 +618,8 @@ class Bot:
             log("FILE NOT GOOD:", "; ".join(bad[:5]))
             self.tg.problem("file", "The new file has a mistake, the last good one stays: " + "; ".join(bad[:3]))
             return None
-        for c in self.state["cards"]:
-            if c["level"] == 3 and cards.visible(c, self.rules) and at(c["when"]) > now - timedelta(hours=20):
-                self.tell_card(c)
+        for c in sorted(n["news"], key=lambda c: c["when"]):  # the channel gets what stands on the page of the app
+            if at(c["when"]) > now - timedelta(hours=20):
+                self.tell(c)
         self.state["last_good"] = iso(now)
         return n

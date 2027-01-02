@@ -10,7 +10,7 @@ For each story:
 - ids: the numbers of all headlines about it
 - same_as: the id of a card that already shows this story, or ""
 - rule and side: from the table
-- level: 3 or 2
+- level: 4, 3 or 2
 - title: at most 8 words
 - what: one sentence, at most 15 words: what happened
 - why: one sentence, at most 18 words: why this can move the Nifty or gold

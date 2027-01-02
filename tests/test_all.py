@@ -37,6 +37,7 @@ class FakeNet:
     """Plays the internet: headlines for each feed, pages for addresses, Gemini and Telegram."""
     def __init__(self, t):
         self.t, self.feeds, self.pages, self.sent, self.asked, self.brain, self.broken, self.slept = t, {}, {}, [], [], None, set(), 0
+        self.posts = []
 
     def now(self):
         return self.t.astimezone(timezone.utc)
@@ -48,6 +49,7 @@ class FakeNet:
     def text(self, url, data=None, headers=None, **k):
         if "api.telegram.org" in url:
             self.sent.append((data["chat_id"], data["text"]))
+            self.posts.append(data)
             return "{}"
         if "generativelanguage" in url:
             self.asked.append(data)
@@ -87,13 +89,13 @@ def site(f):
 
 
 TEXT = {  # what a careful reader would answer for a headline
-    "RBI raises repo": ("rbi", "a", 3, "RBI raises the interest rate", "RBI ने व्याजदर वाढवला", "RBI raised its interest rate by 0.5% without warning.", "RBI ने अचानक व्याजदर 0.5% ने वाढवला.", "Loans cost more, so people and companies spend less.", "कर्ज महाग होते, म्हणून लोक आणि कंपन्या कमी खर्च करतात."),
-    "Oil jumps": ("crude", "a", 3, "Oil price rises 7%", "तेलाचा भाव 7% वाढला", "Crude oil rose 7% after an attack on ships.", "जहाजांवर हल्ला झाल्यावर कच्चे तेल 7% महागले.", "India buys most of its oil abroad, so costs rise here.", "भारत बहुतेक तेल बाहेरून घेतो, म्हणून इथला खर्च वाढतो."),
-    "Ceasefire signed": ("war", "b", 3, "War stops, oil gets cheaper", "युद्ध थांबले, तेल स्वस्त झाले", "A ceasefire was signed and oil fell 6%.", "युद्ध थांबवण्याचा करार झाला आणि तेल 6% घसरले.", "Less fear in the world is good for shares.", "जगातली भीती कमी झाली, की शेअर बाजाराला बरे वाटते."),
-    "import duty on gold": ("gold_duty", "a", 3, "Tax on gold imports goes up", "सोन्यावरचा आयात कर वाढला", "The government raised the tax on gold from abroad.", "बाहेरून येणाऱ्या सोन्यावरचा कर सरकारने वाढवला.", "Gold from abroad costs more, so the price here rises.", "बाहेरचे सोने महाग पडते, म्हणून इथला भाव वाढतो."),
-    "Foreign investors sell": ("fii", "a", 3, "Foreign investors sell a lot", "परदेशी गुंतवणूकदारांची मोठी विक्री", "They sold shares worth ₹8,200 crore in one day.", "त्यांनी एका दिवसात ₹8,200 कोटींचे शेअर विकले.", "When big investors sell, share prices usually fall.", "मोठे गुंतवणूकदार विकतात, तेव्हा भाव सहसा घसरतात."),
-    "Nasdaq falls": ("us_market", "a", 3, "US share market falls 3.4%", "अमेरिकेचा बाजार 3.4% घसरला", "Nasdaq, an index of US shares, fell 3.4%.", "नॅसडॅक हा अमेरिकी शेअरचा निर्देशांक 3.4% घसरला.", "Indian shares often follow the US market next morning.", "दुसऱ्या दिवशी आपला बाजार अनेकदा तसाच चालतो."),
-    "SEBI raises margin": ("rules", "a", 3, "New SEBI rule for options", "ऑप्शनसाठी SEBI चा नवा नियम", "SEBI wants more money as deposit for index options.", "ऑप्शनच्या व्यवहारासाठी SEBI ने जास्त रक्कम ठेवायला सांगितली.", "Trading gets costlier, so some people may trade less.", "व्यवहार महाग होतो, म्हणून काही लोक कमी व्यवहार करतील."),
+    "RBI raises repo": ("rbi", "a", 4, "RBI raises the interest rate", "RBI ने व्याजदर वाढवला", "RBI raised its interest rate by 0.5% without warning.", "RBI ने अचानक व्याजदर 0.5% ने वाढवला.", "Loans cost more, so people and companies spend less.", "कर्ज महाग होते, म्हणून लोक आणि कंपन्या कमी खर्च करतात."),
+    "Oil jumps": ("crude", "a", 4, "Oil price rises 7%", "तेलाचा भाव 7% वाढला", "Crude oil rose 7% after an attack on ships.", "जहाजांवर हल्ला झाल्यावर कच्चे तेल 7% महागले.", "India buys most of its oil abroad, so costs rise here.", "भारत बहुतेक तेल बाहेरून घेतो, म्हणून इथला खर्च वाढतो."),
+    "Ceasefire signed": ("war", "b", 4, "War stops, oil gets cheaper", "युद्ध थांबले, तेल स्वस्त झाले", "A ceasefire was signed and oil fell 6%.", "युद्ध थांबवण्याचा करार झाला आणि तेल 6% घसरले.", "Less fear in the world is good for shares.", "जगातली भीती कमी झाली, की शेअर बाजाराला बरे वाटते."),
+    "import duty on gold": ("gold_duty", "a", 4, "Tax on gold imports goes up", "सोन्यावरचा आयात कर वाढला", "The government raised the tax on gold from abroad.", "बाहेरून येणाऱ्या सोन्यावरचा कर सरकारने वाढवला.", "Gold from abroad costs more, so the price here rises.", "बाहेरचे सोने महाग पडते, म्हणून इथला भाव वाढतो."),
+    "Foreign investors sell": ("fii", "a", 4, "Foreign investors sell a lot", "परदेशी गुंतवणूकदारांची मोठी विक्री", "They sold shares worth ₹8,200 crore in one day.", "त्यांनी एका दिवसात ₹8,200 कोटींचे शेअर विकले.", "When big investors sell, share prices usually fall.", "मोठे गुंतवणूकदार विकतात, तेव्हा भाव सहसा घसरतात."),
+    "Nasdaq falls": ("us_market", "a", 4, "US share market falls 3.4%", "अमेरिकेचा बाजार 3.4% घसरला", "Nasdaq, an index of US shares, fell 3.4%.", "नॅसडॅक हा अमेरिकी शेअरचा निर्देशांक 3.4% घसरला.", "Indian shares often follow the US market next morning.", "दुसऱ्या दिवशी आपला बाजार अनेकदा तसाच चालतो."),
+    "SEBI raises margin": ("rules", "a", 4, "New SEBI rule for options", "ऑप्शनसाठी SEBI चा नवा नियम", "SEBI wants more money as deposit for index options.", "ऑप्शनच्या व्यवहारासाठी SEBI ने जास्त रक्कम ठेवायला सांगितली.", "Trading gets costlier, so some people may trade less.", "व्यवहार महाग होतो, म्हणून काही लोक कमी व्यवहार करतील."),
     "Cupid shares": ("share_move", "a", 2, "Cupid", "Cupid", "The share of this company fell a lot.", "या कंपनीचा शेअर खूप पडला.", "This is one single company.", "ही फक्त एका कंपनीची गोष्ट आहे."),
 }
 
@@ -126,7 +128,7 @@ def make(t, state=None, key="AIza-test-key-123"):
     os.environ.update(GEMINI_API_KEY=key, TELEGRAM_BOT_TOKEN="99:telegram-test", TELEGRAM_CHAT_IDS="111, 222", BLS_API_KEY="bls-test")
     st = state or {"weekly": t.date().isoformat(), "evening": t.date().isoformat(), "look": t.date().isoformat()}
     b = run.make(net, st)
-    b.set = {k: v for k, v in b.set.items() if k != "app_mark"}  # has its own tests
+    b.set = {k: v for k, v in b.set.items() if k != "marks"}  # has its own tests
     return net, b
 
 
@@ -149,7 +151,7 @@ ok("one request for all", len(net.asked) == 1)
 ok("2 sites on each card", all(len(c["sources"]) == 2 for c in n["news"]))
 fx = {c["id"].rsplit("-", 4)[0]: [(m["dir"], m["text"]["en"]) for m in c["cases"][0]["moves"]] for c in n["news"]}
 ok("effects from the table", fx["crude"] == [("up", "Gold may rise a little"), ("down", "Nifty may fall")] and fx["war"] == [("down", "Gold may fall"), ("up", "Nifty may rise")] and fx["rbi"] == [("flat", "Little effect on gold"), ("down", "Nifty may fall")] and fx["gold_duty"] == [("up", "Gold may rise"), ("flat", "Little effect on Nifty")], fx)
-ok("level 3 goes to Telegram, not to the owner", len(net.sent) == 7 and {x[0] for x in net.sent} == {"222"}, len(net.sent))
+ok("level 4 goes to Telegram, not to the owner", len(net.sent) == 7 and {x[0] for x in net.sent} == {"222"}, len(net.sent))
 net.t += timedelta(minutes=15)
 n2 = b.run()
 ok("next run: nothing new, no request, no message", len(net.asked) == 1 and len(net.sent) == 7 and [c["id"] for c in n2["news"]] == [c["id"] for c in n["news"]])
@@ -171,7 +173,7 @@ ok("one more site: no new card, no request", len(n["news"]) == 1 and len(n["news
 net, b = make(ist("2026-12-16T11:00"))
 put_all(net, ["Oil jumps 7% after attack on tankers"], ["Economic Times"])
 n = b.run()
-ok("level 3 from one site: at once, not confirmed", len(n["news"]) == 1 and n["news"][0]["lines"][-1]["en"] == "Not confirmed yet.")
+ok("level 4 from one site: at once, not confirmed", len(n["news"]) == 1 and n["news"][0]["lines"][-1]["en"] == "Not confirmed yet.")
 net.brain = lambda q: {"stories": [dict(s, level=2) for s in reader(q)["stories"]], "expected": []}
 net2, b2 = make(ist("2026-12-16T11:00"))
 net2.brain = net.brain
@@ -334,13 +336,13 @@ c = old["coming"][0]
 ok("before: the card with both cases", c["id"] == "us_jobs-2027-01-08" and c["when"] == "2027-01-08T19:00:00+05:30" and [k["label"]["en"] for k in c["cases"]] == ["More jobs than expected", "Fewer jobs than expected"], c)
 ok("before: effects", [[m["text"]["en"] for m in k["moves"]] for k in c["cases"]] == [["Gold may fall", "Nifty may fall a little"], ["Gold may rise", "Nifty may rise a little"]])
 ok("before: number of the experts", c["lines"][1]["en"] == "Experts expect: 1,50,000 new jobs." and c["lines"][1]["mr"] == "तज्ज्ञांचा अंदाज: 1,50,000 नवीन नोकऱ्या.", c["lines"])
-ok("reminder 30 minutes before, with both cases", any("US jobs report at 19:00" in t and "gold may fall, nifty may fall a little" in t for _, t in net.sent))
+ok("reminder 30 minutes before, with both cases", any(t.startswith("Today 7:00 PM: US jobs report\n") and "\nMore jobs than expected:\n↓ Gold may fall\n↓ Nifty may fall a little\n" in t for _, t in net.sent), net.sent)
 ok("the time has come, no number yet: the card stays", n0["coming"][0]["id"] == c["id"] and n0["news"] == [])
 c = n["news"][0]
 ok("surprise up", c["id"] == "us_jobs-2027-01-08" and c["title"]["en"] == "Many new jobs in the US" and c["lines"][0]["en"] == "2,50,000 new jobs came in the US. 1,50,000 were expected.", c)
 ok("surprise up: one clear effect", [m["dir"] for m in c["cases"][0]["moves"]] == ["down", "down"] and c["cases"][0]["label"] is None and len(c["cases"]) == 1)
 ok("the card is no longer under coming", all(x["id"] != c["id"] for x in n["coming"]))
-ok("result goes to Telegram once", len([t for _, t in net.sent if t.startswith("🔴 Many new jobs")]) == 1)
+ok("result goes to Telegram once", len([t for _, t in net.sent if t.startswith("Many new jobs")]) == 1)
 ok("last number is remembered", b.state["last"]["us_jobs"]["month"] == 250000)
 c = jobs(40, 150000)[4]["news"][0]
 ok("surprise down", c["title"]["en"] == "Few new jobs in the US" and [m["dir"] for m in c["cases"][0]["moves"]] == ["up", "up"])
@@ -555,21 +557,21 @@ del TEXT["orders"]
 # ---------- 10. the file ----------
 net, b = make(ist("2026-12-16T11:00"))
 for i in range(12):
-    b.state["cards"].append({"id": f"x{i}", "rule": "crude", "side": "a", "level": 3 if i == 2 else 2, "when": iso(net.t - timedelta(minutes=i)), "first": iso(net.t), "title": {"en": f"T {i}", "mr": "तेल"}, "lines": [{"en": "a", "mr": "अ"}], "heads": [], "sources": [{"name": "RBI", "url": "https://x.in", "official": True}]})
+    b.state["cards"].append({"id": f"x{i}", "rule": "crude", "side": "a", "level": 4 if i == 2 else 2, "when": iso(net.t - timedelta(minutes=i)), "first": iso(net.t), "title": {"en": f"T {i}", "mr": "तेल"}, "lines": [{"en": "a", "mr": "अ"}], "heads": [], "sources": [{"name": "RBI", "url": "https://x.in", "official": True}]})
 b.state["cards"].append({**b.state["cards"][0], "id": "old", "when": iso(net.t - timedelta(days=4))})
 b.state["cards"].append({**b.state["cards"][0], "id": "yesterday", "when": iso(net.t - timedelta(days=1))})
 n = b.file()
-ok("8 cards a day, level 3 first, then newest", [c["id"] for c in n["news"]] == ["x2", "x0", "x1", "x3", "x4", "x5", "x6", "x7", "yesterday"], [c["id"] for c in n["news"]])
+ok("8 cards a day, level 4 first, then newest", [c["id"] for c in n["news"]] == ["x2", "x0", "x1", "x3", "x4", "x5", "x6", "x7", "yesterday"], [c["id"] for c in n["news"]])
 b.state["cards"][0]["title"] = {"en": "x", "mr": ""}
 ok("a mistake in the file: not published, message", b.file() is None and any("new file has a mistake" in t for _, t in net.sent))
-n = cards.build({**bot.core.fresh()}, RULES, CFG, {**SET, "app_mark": None}, ist("2027-01-01T20:00"))[0]
+n = cards.build({**bot.core.fresh()}, RULES, CFG, {**SET, "marks": {}}, ist("2027-01-01T20:00"))[0]
 ok("first file: 14 days of coming events, nearest first", [c["id"] for c in n["coming"]] == ["in_gdp-2027-01-07", "us_jobs-2027-01-08", "in_cpi-2027-01-12", "us_cpi-2027-01-13"] and not cards.check(n), cards.check(n))
 json.dump(n, open(os.path.join(os.path.dirname(HERE), "tests", "files", "first.json"), "w"), ensure_ascii=False, indent=1)
 ORDER = open(os.path.join(os.path.dirname(HERE), "ORDER.md"), encoding="utf8").read() if os.path.exists(os.path.join(os.path.dirname(HERE), "ORDER.md")) else ""
 if ORDER:
     sample = json.loads(re.search(r"## 7\..*?```json\n(.*?)```", ORDER, re.S)[1])
     ok("same form as the sample in the order", sample["labels"] == n["labels"] and set(sample) == set(n) - {"quiet"} and set(sample["coming"][0]) == set(n["coming"][0]) - {"alert"} and sample["coming"][0]["title"] == n["coming"][3]["title"] and sample["coming"][0]["lines"][0] == n["coming"][3]["lines"][0])
-    ok("instruction to Gemini is the one of the order", re.search(r"\*\*Instruction for the headlines\*\*\s+```\n(.*?)```", ORDER, re.S)[1].strip() == gemini.prompt("headlines.txt"))
+    ok("instruction to Gemini is the one of the order", re.search(r"\*\*Instruction for the headlines\*\*\s+```\n(.*?)```", ORDER, re.S)[1].strip().replace("- level: 3 or 2", "- level: 4, 3 or 2") == gemini.prompt("headlines.txt"))  # four levels: later wish of the user
 
 # ---------- 11. keys ----------
 from bot.util import hide
@@ -656,35 +658,62 @@ put_all(net, [H])
 n = b.run()
 jobs, oil = next(c for c in n["coming"] if c["id"] == "us_jobs-2027-01-08"), n["news"][0]
 ok("reminder text", jobs["alert"]["title"]["mr"] == "आज संध्याकाळी 7 वाजता: अमेरिकेतील नोकऱ्यांचा अहवाल" and "मागच्या वेळी: 6,000 नोकऱ्या कमी." in jobs["alert"]["text"]["mr"] and "निफ्टी थोडा घसरू शकतो." in jobs["alert"]["text"]["mr"], jobs.get("alert"))
-ok("big news rings", oil["level"] == 3 and oil["alert"]["text"]["en"].endswith("Gold may rise a little, Nifty may fall."), oil)
+ok("big news rings", oil["level"] == 4 and oil["alert"]["text"]["en"].endswith("Gold may rise a little, Nifty may fall."), oil)
 net, b = make(ist("2027-01-08T11:00"))
 put_all(net, [H], names=("Economic Times",))
-ok("big news from one site is shown, but does not ring", (lambda c: c["level"] == 3 and "alert" not in c)(b.run()["news"][0]))
+ok("big news from one site is shown, but does not ring", (lambda c: c["level"] == 4 and "alert" not in c)(b.run()["news"][0]))
 net, b = make(ist("2026-12-16T11:00"))
 net.brain = lambda q: {"stories": [dict(s, level=2) for s in reader(q)["stories"]], "expected": []}
 put_all(net, [H])
 ok("smaller news does not ring", "alert" not in b.run()["news"][0])
-ok("colours: big, medium, one company", [cards.colour(c) for c in ({"level": 3, "rule": "crude"}, {"level": 2, "rule": "trade"}, {"level": 2, "rule": "share_move"}, {"level": 2, "rule": "x", "share": {}}, {"level": 3, "rule": "x", "share": {}})] == ["🔴", "🟡", "🟢", "🟢", "🔴"])
-for ev, day, t, want in (("us_jobs", "2027-01-08", "2027-01-08T18:31", "🔴 US jobs report at 19:00"), ("in_gdp", "2027-01-07", "2027-01-07T15:31", "🟡 ")):
+# four levels, one format for the app and Telegram
+def news(level, sites=("Economic Times", "Mint markets"), state=None, t="2027-01-06T11:00"):
+    net, b = make(ist(t), state)
+    b.set = SET
+    net.brain = lambda q: {"stories": [dict(s, level=level) for s in reader(q)["stories"]], "expected": []}
+    put_all(net, [H], names=sites)
+    return net, b, b.run()
+for level, en, mr, rings in ((4, "🔴 (IMP) ", "🔴 (महत्त्वाचे) ", True), (3, "🟠 ", "🟠 ", True), (2, "🟡 ", "🟡 ", False)):
+    net, b, n = news(level)
+    c = n["news"][0]
+    ok(f"level {level}: the same start in the app and on Telegram", c["title"] == {"en": en + "Oil price rises 7%", "mr": mr + "तेलाचा भाव 7% वाढला"} and len(net.sent) == 1 and net.sent[0][1].startswith(en + "Oil price rises 7%\n\n"), (c["title"], net.sent))
+    ok(f"level {level}: sound only for what can move the market", net.posts[0]["disable_notification"] == (not rings) and ("alert" in c) == rings, net.posts)
+    ok(f"level {level}: title in bold", net.posts[0]["text"].encode("utf-16-le")[:net.posts[0]["entities"][0]["length"] * 2].decode("utf-16-le") == c["title"]["en"], net.posts)
+    if rings:
+        ok(f"level {level}: notification with the colour only", c["alert"]["title"]["mr"] == mr.split()[0] + " तेलाचा भाव 7% वाढला", c["alert"])
+    ok(f"level {level}: the file is good", not cards.check(n), cards.check(n))
+    b.run()
+    ok(f"level {level}: sent once", len(net.sent) == 1)
+net, b, n = news(4)
+ok("Telegram has the order of a card in the app", net.sent[0][1].split("\n") == ["🔴 (IMP) Oil price rises 7%", ""] + [l["en"] for l in n["news"][0]["lines"]] + ["", "↑ Gold may rise a little", "↓ Nifty may fall", "", "Source: Economic Times, Mint"], net.sent)
+net, b, n = news(3, ("Economic Times",))
+ok("orange from one site waits for the second", n["news"] == [] and net.sent == [])
+net, b, n = news(2)
+b.state["cards"][0]["level"] = 3
+b.run()
+b.run()
+ok("yellow became orange: once more, with sound", [(p["text"][0], p["disable_notification"]) for p in net.posts] == [("🟡", True), ("🟠", False)], net.posts)
+for ev, t, head in (("us_jobs", "2027-01-08T18:31", "🔴 (IMP) Today 7:00 PM: US jobs report\n"), ("in_gdp", "2027-01-07T15:31", "🟠 Today 4:00 PM: Growth of India (GDP)\n")):
     net, b = make(ist(t))
+    b.set = SET
     b.remind(net.now())
-    ok("colour of the reminder: " + ev, len(net.sent) == 1 and net.sent[0][1].startswith(want), net.sent)
-net, b = make(ist("2026-12-16T11:00"))
-put_all(net, [H])
-b.run()
-ok("colour of big news, also in the file for the app no change", net.sent and all(t.startswith("🔴 ") for _, t in net.sent) and not any(x in json.dumps(b.file(), ensure_ascii=False) for x in "🔴🟡🟢"), net.sent)
-net, b = make(ist("2027-01-08T11:00"))
+    ok("reminder: " + ev, len(net.sent) == 1 and net.sent[0][1].startswith(head) and not net.posts[0]["disable_notification"], net.sent)
+    c = next(c for c in b.file()["coming"] if c["id"].startswith(ev))
+    ok("the same in the app: " + ev, c["title"]["en"] == head.split("Today")[0] + head.split(": ")[1].strip() and c["alert"]["title"]["en"].startswith(head[0] + " Today") and "IMP" not in c["alert"]["title"]["en"], c)
+one = {"id": "s1", "rule": "share_move", "side": "a", "level": 1, "when": iso(ist("2027-01-06T10:00")), "first": iso(ist("2027-01-06T10:00")), "title": {"en": "Cupid", "mr": "Cupid"}, "lines": [], "heads": [], "sources": [{"name": "NSE", "url": "https://x.in", "official": True}], "share": {"name": "Cupid"}, "reasons": []}
+net, b = make(ist("2027-01-06T11:00"))
 b.set = SET
-put_all(net, [H])
-net.brain = lambda q: {"stories": [dict(s, level=3 if i == 0 else 2) for i, s in enumerate(reader(q)["stories"])], "expected": []}
+b.state["cards"] = [one]
 n = b.run()
-f = {c["id"]: c for c in n["coming"]}
-ok("important: small word after the title, in both languages", n["news"][0]["title"]["en"].endswith(" (IMP)") and n["news"][0]["title"]["mr"].endswith(" (महत्त्वाचे)") and f["us_jobs-2027-01-08"]["title"]["mr"] == "अमेरिकेतील नोकऱ्यांचा अहवाल (महत्त्वाचे)", n["news"][0]["title"])
-ok("medium: no word", not any("(IMP)" in c["title"]["en"] for c in n["coming"] + n["news"] if c["level"] == 2) and any(c["level"] == 2 for c in n["coming"]))
-ok("no word in notifications and on Telegram", "IMP" not in json.dumps([c.get("alert") for c in n["coming"] + n["news"]]) and not any("IMP" in t for _, t in net.sent) and len(net.sent) > 0)
-b.run()
-ok("the word comes only once", b.file()["news"][0]["title"]["en"].count("(IMP)") == 1 and not cards.check(b.file()))
-ok("an empty title stays empty", cards.mark({"level": 3, "title": {"en": "x", "mr": ""}}, SET)["title"] == {"en": "x (IMP)", "mr": ""})
+ok("one company: green, without a sound", n["news"][0]["title"]["mr"].startswith("🟢 Cupid") and net.sent[0][1].startswith("🟢 Cupid") and net.posts[0]["disable_notification"] and "alert" not in n["news"][0], net.sent)
+net, b = make(ist("2027-01-06T11:00"))
+b2 = run.make(net, {"told": {"card-a": iso(ist("2027-01-06T10:00"))}, "weekly": "2027-01-06", "evening": "2027-01-06", "look": "2027-01-06", "cards": [dict(one, level=2), {k: v for k, v in {**one, "id": "a", "rule": "crude", "level": 3, "lines": [{"en": "a", "mr": "अ"}]}.items() if k != "share"}, {k: v for k, v in {**one, "id": "c", "rule": "trade", "level": 2, "lines": [{"en": "a", "mr": "अ"}]}.items() if k != "share"}]})
+ok("old saved cards get the new levels", [c["level"] for c in b2.state["cards"]] == [1, 4, 2] and b2.state["levels"] == 4, b2.state["cards"])
+b2.run()
+ok("what was sent before is not sent again", sorted(t.split("\n")[0][:1] for _, t in net.sent) == ["🟡", "🟢"], net.sent)
+again = run.make(net, json.loads(json.dumps(b2.state)))
+ok("the change of the old levels happens once", [c["level"] for c in again.state["cards"]] == [1, 4, 2])
+ok("an empty title stays empty", cards.mark({"level": 4, "title": {"en": "x", "mr": ""}}, SET)["title"] == {"en": "🔴 (IMP) x", "mr": ""})
 ok("the quiet hours stand in the file", b.file()["quiet"] == ["22:00", "07:00"])
 
 # who gets what on Telegram

@@ -26,8 +26,8 @@ def confirmed(card, rules):
 
 
 def visible(card, rules):
-    """Two sites or an official source. Level 3 may come at once."""
-    return not card.get("hidden") and (confirmed(card, rules) or card["level"] == 3)
+    """Two sites or an official source. Level 4 may come at once."""
+    return not card.get("hidden") and (confirmed(card, rules) or card["level"] == 4)
 
 
 def price(x):
@@ -51,11 +51,6 @@ def share_lines(c, rules):
     if len(lines) == 1:
         lines.append(X["no_reason"])
     return title, lines
-
-
-def colour(c):
-    """How important, like on Forex Factory. Not up or down."""
-    return "🔴" if c["level"] == 3 else "🟢" if "share" in c or c.get("rule") == "share_move" else "🟡"
 
 
 def spoken(t, way):
@@ -106,7 +101,7 @@ def news_card(c, rules):
             names.add(s["name"])
             out.append({"name": s["name"], "url": s["url"]})
     card = {"id": c["id"], "when": c["when"], "level": c["level"], "title": title, "lines": lines, "cases": [{"label": None, "moves": m}] if m else [], "sources": out[:4]}
-    if confirmed(c, rules) and (c["level"] == 3 or c.get("event")):  # only this rings on the phone: very big news and the result of an event
+    if confirmed(c, rules) and c["level"] >= 3:  # only this rings on the phone: red and orange, they can move the market
         card["alert"] = {"title": title, "text": joined(lines[:1], card["cases"])}
     return card
 
@@ -131,7 +126,7 @@ def coming_card(ev, day, t, rules, cfg, state, settings=None):
 
 
 def choose(state, rules, now):
-    """Today and the last 3 days: newest day first, in a day level 3 first, then the newest. At most 8 a day, 3 about shares."""
+    """Today and the last 3 days: newest day first, in a day the most important first, then the newest. At most 8 a day, 3 about shares."""
     L, out, left = rules["limits"], [], []
     first = (now.astimezone(IST).date() - timedelta(days=L["days_shown"])).isoformat()
     days = {}
@@ -152,11 +147,22 @@ def choose(state, rules, now):
 
 
 def mark(c, settings):
-    """A small word after the title of important news, only on the page of the app. Empty in the settings = no word."""
-    word = settings.get("app_mark")
-    if word and c["level"] == 3:
-        c["title"] = {l: f"{t} {word[l]}" if t else t for l, t in c["title"].items()}  # a new one: the notification keeps the short title
+    """Puts the colour for the importance before the title, and a word at level 4. A notification gets only the colour."""
+    m = settings.get("marks", {}).get(str(c["level"]))
+    if m:
+        put = lambda t, w: {l: f"{w(l)} {x}" if x else x for l, x in t.items()}
+        if "alert" in c:
+            c = {**c, "alert": {**c["alert"], "title": put(c["alert"]["title"], lambda l: m[l].split()[0])}}
+        c = {**c, "title": put(c["title"], lambda l: m[l])}
     return c
+
+
+def message(c, rules):
+    """A card of the file as a Telegram message, in the same order as in the app. Gives the text and the length of its title."""
+    out = [c["title"]["en"], ""] + [l["en"] for l in c["lines"]]
+    for k in c["cases"]:
+        out += [""] + ([k["label"]["en"] + ":"] if k["label"] else []) + [{"up": "↑", "down": "↓", "flat": "→"}.get(m["dir"], "?") + " " + m["text"]["en"] for m in k["moves"]]
+    return "\n".join(out + ["", rules["labels"]["source"]["en"] + ": " + ", ".join(s["name"] for s in c["sources"])]), len(c["title"]["en"].encode("utf-16-le")) // 2
 
 
 def build(state, rules, cfg, settings, now):
@@ -194,7 +200,7 @@ def check(n):
         if w in ids:
             bad.append(w + ": twice")
         ids.add(w)
-        if not re.match(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\+05:30$", c["when"]) or c["level"] not in (2, 3):
+        if not re.match(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\+05:30$", c["when"]) or c["level"] not in (1, 2, 3, 4):
             bad.append(w + ": when or level")
         text(c["title"], w + " title")
         if not c["lines"] or len(c["lines"]) > 6:

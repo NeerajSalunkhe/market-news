@@ -8,7 +8,7 @@ S = {"type": "string"}
 STORY = ["ids", "same_as", "rule", "side", "level", "title_en", "title_mr", "what_en", "what_mr", "why_en", "why_mr"]
 HEADLINES = {"type": "object", "required": ["stories", "expected"], "properties": {
     "stories": {"type": "array", "maxItems": 8, "items": {"type": "object", "required": STORY, "properties": {
-        "ids": {"type": "array", "items": {"type": "integer"}}, "same_as": S, "rule": S, "side": {"type": "string", "enum": ["a", "b", "unclear"]}, "level": {"type": "integer", "enum": [2, 3]},
+        "ids": {"type": "array", "items": {"type": "integer"}}, "same_as": S, "rule": S, "side": {"type": "string", "enum": ["a", "b", "unclear"]}, "level": {"type": "integer", "enum": [4, 3, 2]},
         "title_en": S, "title_mr": S, "what_en": S, "what_mr": S, "why_en": S, "why_mr": S}}},
     "expected": {"type": "array", "items": {"type": "object", "required": ["event", "number", "kind", "id"], "properties": {
         "event": S, "number": {"type": "number"}, "kind": {"type": "string", "enum": ["month", "year", "quarter", "change"]}, "id": {"type": "integer"}}}}}}

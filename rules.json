@@ -102,7 +102,7 @@
       "b": {"means": "fewer jobs", "gold": "up", "nifty": "up_small"},
       "words": ["nonfarm", "non-farm", "payroll*", "jobs report", "us jobs", "us job growth"],
       "event": {
-        "level": 3,
+        "level": 4,
         "surprise": 30000,
         "unit": "jobs",
         "about": {"en": "This number shows how many new jobs came in the US last month.", "mr": "मागच्या महिन्यात अमेरिकेत किती नवीन नोकऱ्या आल्या, हे यातून कळते."},
@@ -133,7 +133,7 @@
       "b": {"means": "lower", "gold": "up", "nifty": "up"},
       "words": ["us inflation", "us cpi", "us consumer price*", "american inflation", "us retail inflation"],
       "event": {
-        "level": 3,
+        "level": 4,
         "surprise": 0.1,
         "unit": "prices",
         "about": {"en": "This number shows how fast prices rise in the US.", "mr": "अमेरिकेत भाव किती वेगाने वाढतात, हे यातून कळते."},
@@ -163,7 +163,7 @@
       "words": ["fomc", "federal reserve", "fed", "powell", "warsh", "us interest rate*", "us rate*"],
       "with": ["rate*", "hike*", "cut*", "pause*", "minutes", "meeting", "hawkish", "dovish", "inflation", "policy", "emergency"],
       "event": {
-        "level": 3,
+        "level": 4,
         "surprise": 0,
         "unit": "rate",
         "about": {"en": "The US central bank (Fed) decides how much interest loans cost there.", "mr": "अमेरिकेची मध्यवर्ती बँक (Fed) तिथला व्याजदर ठरवते."},
@@ -195,7 +195,7 @@
       "words": ["repo rate", "rbi", "reserve bank", "monetary policy committee", "mpc", "cash reserve ratio", "crr"],
       "with": ["repo*", "rate*", "hike*", "cut*", "surprise", "crr", "policy", "stance", "emergency", "liquidity"],
       "event": {
-        "level": 3,
+        "level": 4,
         "surprise": 0,
         "unit": "rate",
         "about": {"en": "The RBI decides how much interest loans cost in India.", "mr": "भारतात कर्जावर किती व्याज लागेल, हे RBI ठरवते."},
@@ -226,7 +226,7 @@
       "b": {"means": "lower", "nifty": "up_small"},
       "words": ["retail inflation", "india inflation", "cpi inflation", "india's inflation", "consumer price index", "india cpi"],
       "event": {
-        "level": 2,
+        "level": 3,
         "surprise": 0.1,
         "unit": "prices",
         "about": {"en": "This number shows how fast prices rise in India.", "mr": "भारतात भाव किती वेगाने वाढतात, हे यातून कळते."},
@@ -255,7 +255,7 @@
       "b": {"means": "lower", "nifty": "down_small"},
       "words": ["india gdp", "india's gdp", "gdp growth", "gdp estimate*", "gdp grew", "advance estimate*"],
       "event": {
-        "level": 2,
+        "level": 3,
         "surprise": 0.2,
         "unit": "growth",
         "about": {"en": "GDP is the value of all goods and services made in India. The number shows how fast it grows.", "mr": "GDP म्हणजे देशात तयार झालेला सगळा माल आणि सेवा. तो किती वेगाने वाढतो, हे यातून कळते."},
@@ -282,7 +282,7 @@
       "words": ["union budget", "budget 20*", "budget speech", "sitharaman", "finance minister"],
       "with": ["budget*"],
       "event": {
-        "level": 3,
+        "level": 4,
         "surprise": null,
         "unit": "none",
         "about": {"en": "The government says which taxes change and where it will spend money.", "mr": "कोणता कर बदलणार आणि सरकार कुठे खर्च करणार, हे सरकार सांगते."},
