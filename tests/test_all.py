@@ -173,7 +173,7 @@ ok("one more site: no new card, no request", len(n["news"]) == 1 and len(n["news
 net, b = make(ist("2026-12-16T11:00"))
 put_all(net, ["Oil jumps 7% after attack on tankers"], ["Economic Times"])
 n = b.run()
-ok("level 4 from one site: at once, not confirmed", len(n["news"]) == 1 and n["news"][0]["lines"][-1]["en"] == "Not confirmed yet.")
+ok("level 4 from one site: at once, not confirmed", len(n["news"]) == 1 and n["news"][0]["lines"][-1]["en"] == "Only one website reports this so far.")
 net.brain = lambda q: {"stories": [dict(s, level=2) for s in reader(q)["stories"]], "expected": []}
 net2, b2 = make(ist("2026-12-16T11:00"))
 net2.brain = net.brain
@@ -511,7 +511,7 @@ net.t = ist("2026-12-30T19:00")
 n = b.run()
 cu = [c for c in n["news"] if "Cupid" in c["title"]["en"]]
 ok("Cupid, 30 Dec: number from the NSE, one card", len(cu) == 1 and cu[0]["lines"][0]["en"] == "The share fell 23% in one day: from ₹379 to ₹292.", cu)
-ok("Cupid: likely reasons, most sources first", cu and cu[0]["lines"][1]["en"] == "Likely reason: A big owner may have sold many shares." and cu[0]["lines"][2]["en"].endswith("Not confirmed yet."), cu and cu[0]["lines"])
+ok("Cupid: likely reasons, most sources first", cu and cu[0]["lines"][1]["en"] == "Likely reason: A big owner may have sold many shares." and cu[0]["lines"][2]["en"].endswith("Only one website reports this so far."), cu and cu[0]["lines"])
 ok("Cupid: no effect on the Nifty", cu and [m["text"]["en"] for m in cu[0]["cases"][0]["moves"]] == ["Little effect on Nifty"])
 ok("at most 3 share cards", len(n["news"]) == 3, [c["title"]["en"] for c in n["news"]])
 ok("links are read with the tool for links", any("tools" in q for q in net.asked))

@@ -26,7 +26,7 @@
     "nifty_down_small": {"en": "Nifty may fall a little", "mr": "निफ्टी थोडा घसरू शकतो"},
     "nifty_flat": {"en": "Little effect on Nifty", "mr": "निफ्टीवर फार परिणाम नाही"},
     "unclear": {"en": "The effect is not clear yet", "mr": "परिणाम अजून स्पष्ट नाही"},
-    "one_source": {"en": "Not confirmed yet", "mr": "अजून खात्री झालेली नाही"},
+    "one_source": {"en": "Only one website reports this so far", "mr": "आतापर्यंत फक्त एका वेबसाइटने ही बातमी दिली आहे"},
     "as_expected": {"en": "As expected. Little effect.", "mr": "अंदाजाप्रमाणे. फार परिणाम नाही."},
     "as_last": {"en": "About the same as last time. Little effect.", "mr": "मागच्या वेळेसारखेच. फार परिणाम नाही."},
     "no_reason": {"en": "Reason not known yet.", "mr": "कारण अजून समजलेले नाही."},
